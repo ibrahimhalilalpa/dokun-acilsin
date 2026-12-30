@@ -50,6 +50,7 @@
 })(document.documentElement, document.getElementById('acilis'));
 </script>
 
+<div id="ilerle" aria-hidden="true"></div>
 <header id="ust">
   <a class="logo" href="#giris"><svg class="amblem" viewBox="0 0 40 40" aria-hidden="true"><path d="M7 5h9a15 15 0 0 1 0 30H7z"/><path class="nfc" d="M13.08 15.25A6.6 6.6 0 0 1 13.08 24.75"/><path class="nfc" d="M17.25 10.94A12.6 12.6 0 0 1 17.25 29.06"/></svg>Dokun Açılsın</a>
   <nav aria-label="Ana menü">
@@ -66,9 +67,11 @@
 <!-- 1. GİRİŞ -->
 <section id="giris">
   <div class="sahne" aria-hidden="true">
-    <img src="img/kapak-kapali.jpg" alt="">
-    <img class="acik" src="img/kapak-acik.jpg" alt="">
-    <svg viewBox="0 0 1366 768" preserveAspectRatio="xMidYMid slice"><g><circle cx="703" cy="471" r="16"/><circle cx="703" cy="471" r="16"/><circle cx="703" cy="471" r="16"/></g></svg>
+    <div class="kadraj">
+      <img src="img/kapak-arka.jpg" alt="">
+      <svg viewBox="0 0 1366 768"><circle cx="703" cy="471" r="16"/><circle cx="703" cy="471" r="16"/><circle cx="703" cy="471" r="16"/></svg>
+      <div class="tutan"><img src="img/el-kilit.webp" alt=""><img class="menusu" src="img/el-menu.webp" alt=""></div>
+    </div>
   </div>
   <div class="yazi">
     <h1><span class="satir"><span>Dokun,</span></span> <span class="satir"><span>açılsın.</span></span></h1>
@@ -113,10 +116,10 @@
           <div class="sayfa mini-menu">
             <h3>Nar Kafe</h3><img src="img/kafe.jpg" alt="">
             <ul>
-              <li><img src="img/kahve.jpg" alt=""><span>Türk kahvesi<b>95 TL</b></span></li>
-              <li><img src="img/portakal.jpg" alt=""><span>Portakal suyu<b>130 TL</b></span></li>
-              <li><img src="img/baklava.jpg" alt=""><span>Baklava<b>240 TL</b></span></li>
-              <li><img src="img/gozleme.jpg" alt=""><span>Otlu gözleme<b>190 TL</b></span></li>
+              <li><img src="img/kahve.jpg" alt=""><span>Türk kahvesi<b>95 TL</b></span></li>
+              <li><img src="img/portakal.jpg" alt=""><span>Portakal suyu<b>130 TL</b></span></li>
+              <li><img src="img/baklava.jpg" alt=""><span>Baklava<b>240 TL</b></span></li>
+              <li><img src="img/gozleme.jpg" alt=""><span>Otlu gözleme<b>190 TL</b></span></li>
             </ul>
           </div>
           <div class="sayfa profil">
@@ -193,9 +196,9 @@
   <div class="baslik gel"><h2>Size hangisi uyar?</h2><p>İşletmenizi seçin, uygun paketi gösterelim.</p>
     <div class="turler" data-turler role="group" aria-label="İşletme türü"></div></div>
   <div class="paketler">
-    <article class="p1 gel" data-p="Tek Bağlantı"><span class="oneri">Size önerimiz</span><h3>Tek Bağlantı</h3><p class="soru">Yorumum ya da takipçim artsın</p><p class="fiyat">750 TL</p><p class="altfiyat">stand başı</p><h4>Dokununca biri açılır</h4><ul><li>Google yorum sayfanız</li><li>Instagram hesabınız</li><li>Seçtiğiniz başka bir sayfa</li></ul><p class="yer">Kasaya 1 stand</p><a class="btn" href="#tasarimlar" data-paket="Tek Bağlantı">Bunu istiyorum</a></article>
-    <article class="p2 gel" data-p="Hepsi Bir Arada"><span class="oneri">Size önerimiz</span><h3>Hepsi Bir Arada</h3><p class="soru">Bütün bağlantılarım tek ekranda dursun</p><p class="fiyat">1.750 TL</p><p class="altfiyat">stand ve bağlantı sayfası birlikte</p><h4>Dokununca hepsi açılır</h4><ul><li>Google yorum</li><li>Instagram ve sosyal medya</li><li>WhatsApp ve telefon</li><li>Konum ve web siteniz</li><li>Bağlantıları sonradan değiştirme</li></ul><p class="yer">Kasaya 1 stand</p><a class="btn" href="#tasarimlar" data-paket="Hepsi Bir Arada">Bunu istiyorum</a></article>
-    <article class="p3 gel" data-p="Masa Menü"><span class="oneri">Size önerimiz</span><h3>Masa Menü</h3><p class="soru">Menüm müşterinin telefonunda açılsın</p><p class="fiyat">350 TL</p><p class="altfiyat">masa başı, ayrıca menü sayfası 4.900 TL (1 yıllık)</p><h4>Dokununca menünüz açılır</h4><ul><li>Ürün fotoğrafları ve içerikler</li><li>Fiyatları siz güncellersiniz</li><li>Kategoriler ve arama</li><li>Dil seçenekleri</li><li>İlk ürün girişinde yardım</li></ul><p class="yer">Her masaya 1 stand</p><a class="btn" href="#tasarimlar" data-paket="Masa Menü">Bunu istiyorum</a></article>
+    <article class="p1 gel" data-p="Tek Bağlantı"><span class="oneri">Size önerimiz</span><h3>Tek Bağlantı</h3><p class="soru">Yorumum ya da takipçim artsın</p><p class="fiyat">750 TL</p><p class="altfiyat">stand başı</p><h4>Dokununca biri açılır</h4><ul><li>Google yorum sayfanız</li><li>Instagram hesabınız</li><li>Seçtiğiniz başka bir sayfa</li></ul><p class="yer">Kasaya 1 stand</p><a class="btn" href="#tasarimlar" data-paket="Tek Bağlantı">Bunu istiyorum</a></article>
+    <article class="p2 gel" data-p="Hepsi Bir Arada"><span class="oneri">Size önerimiz</span><h3>Hepsi Bir Arada</h3><p class="soru">Bütün bağlantılarım tek ekranda dursun</p><p class="fiyat">1.750 TL</p><p class="altfiyat">stand ve bağlantı sayfası birlikte</p><h4>Dokununca hepsi açılır</h4><ul><li>Google yorum</li><li>Instagram ve sosyal medya</li><li>WhatsApp ve telefon</li><li>Konum ve web siteniz</li><li>Bağlantıları sonradan değiştirme</li></ul><p class="yer">Kasaya 1 stand</p><a class="btn" href="#tasarimlar" data-paket="Hepsi Bir Arada">Bunu istiyorum</a></article>
+    <article class="p3 gel" data-p="Masa Menü"><span class="oneri">Size önerimiz</span><h3>Masa Menü</h3><p class="soru">Menüm müşterinin telefonunda açılsın</p><p class="fiyat">350 TL</p><p class="altfiyat">masa başı, ayrıca menü sayfası 4.900 TL (1 yıllık)</p><h4>Dokununca menünüz açılır</h4><ul><li>Ürün fotoğrafları ve içerikler</li><li>Fiyatları siz güncellersiniz</li><li>Kategoriler ve arama</li><li>Dil seçenekleri</li><li>İlk ürün girişinde yardım</li></ul><p class="yer">Her masaya 1 stand</p><a class="btn" href="#tasarimlar" data-paket="Masa Menü">Bunu istiyorum</a></article>
   </div>
   <div class="dahil gel"><h3>Her pakette fiyata dahil</h3><ul><li>Size özel tasarım</li><li>Baskı</li><li>Stand</li><li>QR kod</li><li>NFC kurulumu</li></ul></div>
   <div class="hesap gel" id="hesap">
@@ -205,7 +208,7 @@
       <input id="masa-sayisi" type="range" min="1" max="100" value="12">
       <p id="kademe"></p>
     </div>
-    <div class="toplam"><span>Masa Menü, ilk yıl toplam</span><strong id="toplam">8.500 TL</strong><p id="dokum"></p></div>
+    <div class="toplam"><span>Masa Menü, ilk yıl toplam</span><strong id="toplam">8.500 TL</strong><p id="dokum"></p></div>
   </div>
 </section>
 
@@ -220,7 +223,7 @@
       <p class="kucukyazi">Telefondaki menü sitenin kendisidir, içinde gezebilirsiniz. Dili üstteki DE düğmesinden değişir. Dijital menü bir arkadaşımızın çalışmasıdır.</p>
     </div>
     <div class="ikili"><img class="gel" src="img/jovanotti-stand.jpg" alt="Trattoria Jovanotti masa standı"><div class="tel canli gel">
-      <div class="ekran" id="jov"><img src="img/jovanotti-telefon.jpg" alt=""><button type="button" id="jov-ac"><span>Dokunun, menüde gezin</span></button></div>
+      <div class="ekran" id="jov"><img src="img/jovanotti-telefon.jpg" alt=""><button type="button" id="jov-ac"><span>Kaydırın, menüde gezin</span></button></div>
     </div></div>
   </div>
 </section>
@@ -274,9 +277,9 @@
 <footer>
   <a class="imza" href="#giris"><svg class="amblem" viewBox="0 0 40 40" aria-hidden="true"><path d="M7 5h9a15 15 0 0 1 0 30H7z"/><path class="nfc" d="M13.08 15.25A6.6 6.6 0 0 1 13.08 24.75"/><path class="nfc" d="M17.25 10.94A12.6 12.6 0 0 1 17.25 29.06"/></svg><span>Dokun Açılsın</span></a>
   <p>Masanız ve kasanız için NFC ve QR kodlu standlar</p>
-  <nav aria-label="Alt menü"><a href="#hikaye">Nasıl çalışır</a><a href="#paketler">Paketler</a><a href="#deneyin">Örnek menü</a><a href="#tasarimlar">Standınızı tasarlayın</a></nav>
-  <a class="btn" href="#teklif">Teklif alın</a>
+  <nav aria-label="Alt menü"><a href="#film">Tanıtım filmi</a><a href="#yerinde">Yerinde görün</a><a href="#referans">Referansımız</a></nav>
   <div id="iletisim"></div>
+  <div class="dip"><span>© 2026 Dokun Açılsın</span><a href="#giris">Başa dön</a></div>
 </footer>
 <nav id="sekmeler" aria-label="Uygulama menüsü">
   <a href="#giris" class="on"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v8a1.5 1.5 0 0 1-1.500 1.500H15v-6H9v6H5.500A1.500 1.500 0 0 1 4 19z"/></svg>Ana sayfa</a>

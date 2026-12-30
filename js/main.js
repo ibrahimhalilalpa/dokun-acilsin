@@ -2,7 +2,7 @@
 const $ = (s, k = document) => k.querySelector(s);
 const $$ = (s, k = document) => [...k.querySelectorAll(s)];
 const az = matchMedia('(prefers-reduced-motion:reduce)').matches;
-const tl = n => n.toLocaleString('tr-TR') + ' TL';
+const tl = n => n.toLocaleString('tr-TR') + '\u00a0TL';
 const sinir = (n, a = 0, b = 1) => Math.min(b, Math.max(a, n));
 
 /* ---------- Standınızı tasarlayın ---------- */
@@ -143,6 +143,7 @@ let bekle = false;
 function ciz() {
   bekle = false;
   ust.classList.toggle('dolu', scrollY > 60);
+  $('#ilerle').style.setProperty('--p', sinir(scrollY / (document.documentElement.scrollHeight - innerHeight), 0, 1).toFixed(4));
   hikayeCiz();
   if (az) return;
   const h = innerHeight, t = perde.getBoundingClientRect().top;
@@ -236,9 +237,15 @@ function hesapla() {
   $('#masa-yazi').textContent = n + ' masa';
   $('#kademe').textContent = `Bu adette stand başı ${tl(f)}. 10 ve 20 masada fiyat düşer.`;
   $('#toplam').textContent = tl(AYAR.menuSayfasi + n * f);
-  $('#dokum').textContent = `${n} stand ${tl(n * f)}, menü sayfası ${tl(AYAR.menuSayfasi)}`;
+  $('#dokum').innerHTML = `<span>${n} stand <b>${tl(n * f)}</b></span><span>Menü sayfası <b>${tl(AYAR.menuSayfasi)}</b></span>`;
 }
-masaSayisi.addEventListener('input', hesapla); hesapla();
+hesapla();
+let sonMasa = masaSayisi.value;
+masaSayisi.addEventListener('input', () => { // her sayıda ince bir tık: titreşim ve rakamda küçük bir oynama
+  if (masaSayisi.value === sonMasa) return;
+  sonMasa = masaSayisi.value; hesapla(); titre(12);
+  if (!az) $('#masa-yazi').animate([{ transform: 'scale(1.06)' }, { transform: 'none' }], { duration: 130, easing: 'ease-out' });
+});
 $$('[data-paket]').forEach(a => a.addEventListener('click', () => { d.paket = a.dataset.paket; $('#adet').value = d.paket === 'Masa Menü' ? masaSayisi.value : 1; tasarimCiz(); bildir(d.paket + ' seçildi, şimdi standınızı tasarlayın'); }));
 
 /* ---------- Adet sayacı ---------- */
@@ -259,13 +266,27 @@ new IntersectionObserver(([g], gozcu) => {
   c.title = 'Trattoria Jovanotti canlı menüsü'; c.src = 'https://speiseklick.com/jovanotti/';
   c.setAttribute('sandbox', 'allow-scripts allow-same-origin allow-popups'); c.tabIndex = -1;
   c.onload = () => setTimeout(() => c.classList.add('geldi'), 2500); // sitenin giriş animasyonu bitsin
-  document.addEventListener('securitypolicyviolation', e => { if (e.blockedURI.includes('speiseklick')) c.remove(); });
+  document.addEventListener('securitypolicyviolation', e => { if (e.blockedURI.includes('speiseklick')) { c.remove(); $('span', jovAc).textContent = 'Canlı menüyü açın'; } });
   jovAc.before(c); jovOlcu();
 }, { rootMargin: '900px 0px' }).observe(jov);
 addEventListener('resize', jovOlcu);
-jovAc.onclick = () => { const c = $('iframe', jov); if (c) { c.classList.add('geldi'); c.tabIndex = 0; jov.classList.add('acik'); titre(15); } else open('https://speiseklick.com/jovanotti/', '_blank', 'noopener'); };
-// ekrandan çıkınca yeniden kilitlenir, böylece sayfa kaydırılırken menüye takılınmaz
-new IntersectionObserver(([g]) => { if (!g.isIntersecting) { jov.classList.remove('acik'); const c = $('iframe', jov); if (c) c.tabIndex = -1; } }).observe(jov);
+function jovKilit(ac) {
+  const c = $('iframe', jov); if (!c) return;
+  jov.classList.toggle('acik', ac); c.tabIndex = ac ? 0 : -1;
+  if (ac) c.classList.add('geldi');
+}
+jovAc.onclick = () => { if ($('iframe', jov)) jovKilit(true); else open('https://speiseklick.com/jovanotti/', '_blank', 'noopener'); };
+// Sayfa kayarken menü kilitlidir, geçerken takılınmaz. Telefon ekranda durunca menü kendiliğinden kaydırılabilir olur.
+let jovSaat;
+function jovBak() {
+  if (jov.classList.contains('acik')) jovKilit(false);
+  clearTimeout(jovSaat);
+  jovSaat = setTimeout(() => {
+    const c = $('iframe', jov), r = jov.getBoundingClientRect(), gorunen = Math.min(r.bottom, innerHeight) - Math.max(r.top, 0);
+    if (c && gorunen > r.height * .7) { if (c.classList.contains('geldi')) jovKilit(true); else jovBak(); }
+  }, 300);
+}
+addEventListener('scroll', jovBak, { passive: true });
 
 /* ---------- Alt sekme çubuğu ---------- */
 const sekmeler = $$('#sekmeler a'), hedefler = sekmeler.map(a => $(a.hash));
