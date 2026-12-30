@@ -9,4 +9,4 @@ Siteyi açmak için `index.html` dosyasına çift tıklayın ya da VS Code'da Li
 - `js/main.js`: animasyonlar, örnek menü, tasarlama bölümü, form
 - `video/tanitim.mp4`: tanıtım filmi. Aynı adla yeni dosya koyarsanız sitede o oynar (`afis.jpg` kapak karesi)
 
-Yayınlamak için klasörün tamamını barındırma hizmetinize yükleyin.
+Yayın: değişikliği GitHub'a gönderdiğinizde site kendiliğinden güncellenir. Adımlar README.md dosyasında.
