@@ -216,10 +216,12 @@
       <h2>Trattoria Jovanotti</h2>
       <p>Avusturya, Sollenau'da bir İtalyan restoranı. Masadaki stand ve telefonda açılan menü aynı tasarım dilinde. Şu an yayında olan gerçek bir örnek.</p>
       <ul><li>5 dil: Almanca, İtalyanca, İngilizce, Fransızca ve Türkçe</li><li>24 kategoride 200'den fazla ürün</li><li>Menü içinde arama ve beğenilenler listesi</li></ul>
-      <a class="btn" href="https://speiseklick.com/jovanotti/" target="_blank" rel="noopener">Canlı menüyü açın</a>
-      <p class="kucukyazi">Dijital menü bir arkadaşımızın çalışmasıdır.</p>
+      <a class="btn" href="https://speiseklick.com/jovanotti/" target="_blank" rel="noopener">Menüyü tam ekran açın</a>
+      <p class="kucukyazi">Telefondaki menü sitenin kendisidir, içinde gezebilirsiniz. Dili üstteki DE düğmesinden değişir. Dijital menü bir arkadaşımızın çalışmasıdır.</p>
     </div>
-    <div class="ikili"><img class="gel" src="img/jovanotti-stand.jpg" alt="Trattoria Jovanotti masa standı"><img class="gel" src="img/jovanotti-telefon.jpg" alt="Trattoria Jovanotti menüsünün telefondaki görünümü"></div>
+    <div class="ikili"><img class="gel" src="img/jovanotti-stand.jpg" alt="Trattoria Jovanotti masa standı"><div class="tel canli gel">
+      <div class="ekran" id="jov"><img src="img/jovanotti-telefon.jpg" alt=""><button type="button" id="jov-ac"><span>Dokunun, menüde gezin</span></button></div>
+    </div></div>
   </div>
 </section>
 
@@ -249,8 +251,12 @@
 <section id="teklif">
   <div class="ic">
     <div class="sol"><h2 class="gel">Son adım: size ulaşalım</h2><p class="gel">Bilgilerinizi bırakın, tasarımınızı ve net fiyatı size gönderelim. Siz onaylamadan baskıya geçmeyiz.</p>
-      <div class="ozet"><div class="stand" id="kucuk" aria-hidden="true"></div><div><h3>Seçtikleriniz</h3><dl><div><dt>Standdaki isim</dt><dd id="o-ad"></dd></div><div><dt>İşletme türü</dt><dd id="o-tur"></dd></div><div><dt>Tasarım</dt><dd id="o-tasarim"></dd></div><div><dt>Paket</dt><dd id="o-paket"></dd></div><div><dt>Stand sayısı</dt><dd id="o-adet"></dd></div></dl></div>
-      <div class="tutar"><span>Tahmini tutar</span><strong id="o-tutar"></strong><small id="o-dokum"></small></div><a href="#tasarimlar">Seçimleri değiştir</a></div></div>
+      <div class="ozet gel">
+        <div class="vitrin"><div class="stand" id="kucuk" aria-hidden="true"></div><div><h3>Seçtikleriniz</h3><strong id="o-ad"></strong><span id="o-tur"></span></div></div>
+        <dl><div><dt>Tasarım</dt><dd id="o-tasarim"></dd></div><div><dt>Paket</dt><dd id="o-paket"></dd></div></dl>
+        <div class="tutar"><div id="o-dokum"></div><p><span>Tahmini tutar</span><strong id="o-tutar"></strong></p></div>
+        <a href="#tasarimlar">Seçimleri değiştir</a>
+      </div></div>
     <form id="form" method="POST" novalidate>
       <div class="alan"><label for="isletme">İşletmenizin adı</label><input id="isletme" name="isletme" required maxlength="60" autocomplete="organization"></div>
       <div class="alan yarim"><label for="telefon">Size ulaşacağımız telefon</label><input id="telefon" name="telefon" type="tel" required autocomplete="tel" inputmode="tel"></div>
@@ -266,9 +272,11 @@
 </main>
 
 <footer>
-  <div class="alt"><a class="imza" href="#giris"><svg class="amblem" viewBox="0 0 40 40" aria-hidden="true"><path d="M7 5h9a15 15 0 0 1 0 30H7z"/><path class="nfc" d="M13.08 15.25A6.6 6.6 0 0 1 13.08 24.75"/><path class="nfc" d="M17.25 10.94A12.6 12.6 0 0 1 17.25 29.06"/></svg><span>Dokun Açılsın</span></a>
-  <nav aria-label="Alt menü"><a href="#hikaye">Nasıl çalışır</a><a href="#paketler">Paketler</a><a href="#tasarimlar">Standınızı tasarlayın</a><a href="#teklif">Teklif alın</a></nav></div>
-  <div class="alt ince"><p>Masanız ve kasanız için NFC ve QR kodlu standlar</p><div id="iletisim"></div></div>
+  <a class="imza" href="#giris"><svg class="amblem" viewBox="0 0 40 40" aria-hidden="true"><path d="M7 5h9a15 15 0 0 1 0 30H7z"/><path class="nfc" d="M13.08 15.25A6.6 6.6 0 0 1 13.08 24.75"/><path class="nfc" d="M17.25 10.94A12.6 12.6 0 0 1 17.25 29.06"/></svg><span>Dokun Açılsın</span></a>
+  <p>Masanız ve kasanız için NFC ve QR kodlu standlar</p>
+  <nav aria-label="Alt menü"><a href="#hikaye">Nasıl çalışır</a><a href="#paketler">Paketler</a><a href="#deneyin">Örnek menü</a><a href="#tasarimlar">Standınızı tasarlayın</a></nav>
+  <a class="btn" href="#teklif">Teklif alın</a>
+  <div id="iletisim"></div>
 </footer>
 <nav id="sekmeler" aria-label="Uygulama menüsü">
   <a href="#giris" class="on"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v8a1.5 1.5 0 0 1-1.500 1.500H15v-6H9v6H5.500A1.500 1.500 0 0 1 4 19z"/></svg>Ana sayfa</a>

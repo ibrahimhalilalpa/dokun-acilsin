@@ -23,8 +23,9 @@ function sigdir(st) {
 function tutarCiz() {
   const n = Math.max(1, +$('#adet').value || 1), masa = d.paket === 'Masa Menü';
   const f = masa ? AYAR.kademeler.find(k => n >= k.enAz).fiyat : AYAR.paketler[d.paket], t = n * f + (masa ? AYAR.menuSayfasi : 0);
-  $('#o-adet').textContent = n; $('#o-tutar').textContent = tl(t);
-  $('#o-dokum').textContent = `${n} stand × ${tl(f)}` + (masa ? ` + menü sayfası ${tl(AYAR.menuSayfasi)} (1 yıllık)` : '');
+  $('#o-tutar').textContent = tl(t);
+  const satir = (a, b) => `<div><span>${a}</span><b>${tl(b)}</b></div>`;
+  $('#o-dokum').innerHTML = satir(`${n} stand × ${tl(f)}`, n * f) + (masa ? satir('Menü sayfası, 1 yıllık', AYAR.menuSayfasi) : '');
   $('#adet-not').textContent = masa ? 'Her masaya 1 stand' : 'Tek kasa için 1 stand yeter';
   $('#form').tahmini_tutar.value = tl(t);
 }
@@ -243,6 +244,28 @@ $$('[data-paket]').forEach(a => a.addEventListener('click', () => { d.paket = a.
 /* ---------- Adet sayacı ---------- */
 $('.sayac').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { const x = $('#adet'); x.value = sinir((+x.value || 0) + +b.dataset.a, 1, 500); x.classList.remove('hata'); tutarCiz(); } });
 $('#adet').addEventListener('input', tutarCiz);
+
+/* ---------- Referans: telefonda canlı Jovanotti menüsü ---------- */
+const jov = $('#jov'), jovAc = $('#jov-ac');
+function jovOlcu() { // menü gerçek telefon genişliğinde (390) çizilir, çerçeveye sığdırılır
+  const c = $('iframe', jov); if (!c) return;
+  const o = jov.clientWidth / 390, kaydirma = innerWidth - document.documentElement.clientWidth;
+  c.style.width = 390 + kaydirma + 'px'; c.style.height = jov.clientHeight / o + 'px'; c.style.transform = `scale(${o})`;
+}
+new IntersectionObserver(([g], gozcu) => {
+  if (!g.isIntersecting) return;
+  gozcu.disconnect();
+  const c = document.createElement('iframe');
+  c.title = 'Trattoria Jovanotti canlı menüsü'; c.src = 'https://speiseklick.com/jovanotti/';
+  c.setAttribute('sandbox', 'allow-scripts allow-same-origin allow-popups'); c.tabIndex = -1;
+  c.onload = () => setTimeout(() => c.classList.add('geldi'), 2500); // sitenin giriş animasyonu bitsin
+  document.addEventListener('securitypolicyviolation', e => { if (e.blockedURI.includes('speiseklick')) c.remove(); });
+  jovAc.before(c); jovOlcu();
+}, { rootMargin: '900px 0px' }).observe(jov);
+addEventListener('resize', jovOlcu);
+jovAc.onclick = () => { const c = $('iframe', jov); if (c) { c.classList.add('geldi'); c.tabIndex = 0; jov.classList.add('acik'); titre(15); } else open('https://speiseklick.com/jovanotti/', '_blank', 'noopener'); };
+// ekrandan çıkınca yeniden kilitlenir, böylece sayfa kaydırılırken menüye takılınmaz
+new IntersectionObserver(([g]) => { if (!g.isIntersecting) { jov.classList.remove('acik'); const c = $('iframe', jov); if (c) c.tabIndex = -1; } }).observe(jov);
 
 /* ---------- Alt sekme çubuğu ---------- */
 const sekmeler = $$('#sekmeler a'), hedefler = sekmeler.map(a => $(a.hash));
