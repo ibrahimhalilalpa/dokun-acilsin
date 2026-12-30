@@ -24,9 +24,31 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400..800&family=Gloock&family=Playfair+Display:ital,wght@1,700&display=swap">
 <link rel="stylesheet" href="css/style.css">
-<script>document.documentElement.classList.add('js')</script>
+<script>document.documentElement.classList.add('js','acilis','bekle')</script>
 </head>
 <body>
+<!-- Açılış: ilk girişte 3,5 saniye, sayfa yenilenince 2,3 saniye. Süreler aşağıdaki satırda. -->
+<div id="acilis" aria-hidden="true">
+  <div class="isaret">
+    <b></b><i></i><i></i><i></i>
+    <svg viewBox="0 0 40 40"><path pathLength="1" d="M7 5h9a15 15 0 0 1 0 30H7z"/><path class="nfc" pathLength="1" d="M13.08 15.25A6.6 6.6 0 0 1 13.08 24.75"/><path class="nfc" pathLength="1" d="M17.25 10.94A12.6 12.6 0 0 1 17.25 29.06"/></svg>
+  </div>
+  <p><span>Dokun</span> <span>Açılsın</span></p>
+</div>
+<script>
+(function (kok, kutu) {
+  var ILK = 3500, YENILE = 2300, once, n = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+  try { once = sessionStorage.getItem('acildi'); sessionStorage.setItem('acildi', '1'); } catch (e) {}
+  var sure = matchMedia('(prefers-reduced-motion:reduce)').matches ? 700 : once || (n && n.type === 'reload') ? YENILE : ILK;
+  kok.style.setProperty('--at', sure + 'ms');
+  function basla() { kok.classList.remove('bekle'); }
+  function bitir() { basla(); kok.classList.remove('acilis'); }
+  kutu.addEventListener('animationstart', function (e) { if (e.animationName === 'perdeac') basla(); });
+  kutu.addEventListener('animationend', function (e) { if (e.animationName === 'perdeac') bitir(); });
+  kutu.addEventListener('wheel', function (e) { e.preventDefault(); }, { passive: false });
+  setTimeout(bitir, sure + (sure > 700 ? 1200 : 0));
+})(document.documentElement, document.getElementById('acilis'));
+</script>
 
 <header id="ust">
   <a class="logo" href="#giris"><svg class="amblem" viewBox="0 0 40 40" aria-hidden="true"><path d="M7 5h9a15 15 0 0 1 0 30H7z"/><path class="nfc" d="M13.08 15.25A6.6 6.6 0 0 1 13.08 24.75"/><path class="nfc" d="M17.25 10.94A12.6 12.6 0 0 1 17.25 29.06"/></svg>Dokun Açılsın</a>
@@ -104,6 +126,22 @@
           <img class="sayfa" src="img/ekran-nil.jpg" alt="">
           <img class="sayfa" src="img/ekran-otel.jpg" alt="">
         </div>
+        <svg class="el" viewBox="-40 0 200 340">
+          <defs>
+            <mask id="el-arka" maskUnits="userSpaceOnUse" x="-40" y="0" width="220" height="360"><rect x="-40" width="220" height="360" fill="#fff"/><rect width="100" height="206.700" rx="15" fill="#000"/></mask>
+          </defs>
+          <g mask="url(#el-arka)">
+            <path d="M94 118C108 124 119 142 123 166C128 190 128 214 124 236C121 250 121 262 122 274L56 278C55 262 51 248 44 236C35 222 24 214 16 200Z"/>
+            <path class="ince" d="M30 207C42 214 52 222 60 236"/>
+            <path class="kol" d="M50 268C74 276 104 275 128 263C130 262 132 263 132 266L140 380H54L46 273C46 269 47 267 50 268Z"/><path class="ince kolcizgi" d="M48 286C74 294 106 292 132 280"/>
+          </g>
+          <path d="M8 150L-3 152C-8 153 -9 164 -4 166L6 168Z"/>
+          <path d="M8 130L-5 131C-11 132 -12 147 -6 149L8 150C11 146 11 134 8 130Z"/>
+          <path d="M9 110L-6 110C-12 111 -13 127 -7 129L8 130C12 126 12 114 9 110Z"/>
+          <path d="M8 92L-4 91C-10 92 -11 107 -5 109L8 110C11 106 11 96 8 92Z"/>
+          <path d="M122 162C121 146 114 130 105 118C100 111 96 103 91 98C87 94 81 96 81 102C81 110 86 116 89 124C94 136 97 150 99 166"/>
+          <path class="tirnak" d="M84 100C86 97 90 99 92 103C93 106 92 108 90 107C87 106 84 103 84 100Z"/>
+        </svg>
       </div>
     </div>
     <div class="ilerleme" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
@@ -121,7 +159,7 @@
   <div class="ic">
     <div class="sol">
       <h2 class="gel">Kendiniz deneyin</h2>
-      <p class="gel">Bu telefondaki menü çalışıyor. Kategorilere dokunun, arama yapın, dili değiştirin.</p>
+      <p class="gel">Bu telefondaki menü çalışıyor. Bir ürüne dokunup içindekilere bakın, arama yapın, dili değiştirin.</p>
       <div class="patron gel">
         <h3>Şimdi patron sizsiniz</h3>
         <p>Fiyatı buradan değiştirin, telefondaki menüye bakın.</p>
@@ -131,10 +169,11 @@
     </div>
     <div class="tel buyuk gel">
       <div class="ekran" id="demo">
-        <div class="ustbar"><strong>Nar Kafe</strong><button id="dil" type="button" aria-label="Dili değiştir">EN</button></div>
+        <div class="ustbar"><strong>Nar Kafe<small id="masa-no">Masa 7</small></strong><button id="dil" type="button" aria-label="Dili değiştir">EN</button></div>
         <label class="ara"><span class="gizli">Menüde ara</span><input id="ara" type="search" placeholder="Menüde ara" autocomplete="off"></label>
         <div class="kategoriler" id="kategoriler" role="group" aria-label="Kategoriler"></div>
         <div class="urunler" id="urunler" aria-live="polite"></div>
+        <div id="urun-detay" role="dialog" hidden></div>
       </div>
     </div>
   </div>

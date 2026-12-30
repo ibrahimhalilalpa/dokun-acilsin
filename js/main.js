@@ -158,36 +158,74 @@ sesDugme.onclick = () => { film.muted = !film.muted; if (!film.muted) { film.cur
 film.addEventListener('volumechange', () => { const k = film.muted || !film.volume; sesDugme.textContent = k ? 'Sesi aç' : 'Sesi kapat'; sesDugme.setAttribute('aria-pressed', !k); });
 
 /* ---------- Çalışan örnek menü ---------- */
+// r: img klasöründeki fotoğraf adı, k: kategori, f: fiyat, tr/en: ad, açıklama, içindekiler, alerjen, porsiyon
 const MENU = [
-  { r: 'kahve', k: 'Kahveler', f: 95, tr: ['Türk kahvesi', 'Yanında lokumla'], en: ['Turkish coffee', 'With Turkish delight'] },
-  { r: 'gozleme', k: 'Kahvaltı', f: 190, tr: ['Otlu gözleme', 'Ispanak, beyaz peynir'], en: ['Herb gözleme', 'Spinach, white cheese'] },
-  { r: 'baklava', k: 'Tatlılar', f: 240, tr: ['Baklava', 'Antep fıstıklı, 3 dilim'], en: ['Baklava', 'Pistachio, 3 pieces'] },
-  { r: 'portakal', k: 'Soğuk', f: 130, tr: ['Portakal suyu', 'Taze sıkılmış'], en: ['Orange juice', 'Freshly squeezed'] },
-  { r: 'cheesecake', k: 'Tatlılar', f: 210, tr: ['Cheesecake', 'Yanık üstlü'], en: ['Cheesecake', 'Basque style'] }
+  { r: 'menemen', k: 'Kahvaltı', f: 185, cok: 1, tr: ['Menemen', 'Bakır sahanda, ekmekle', 'Yumurta, domates, sivri biber, tereyağı, pul biber', 'Yumurta, süt, gluten', '1 kişilik, 12 dakika'], en: ['Menemen', 'In a copper pan, with bread', 'Eggs, tomato, green pepper, butter, chilli flakes', 'Egg, milk, gluten', 'Serves 1, 12 min'] },
+  { r: 'serpme', k: 'Kahvaltı', f: 420, tr: ['Serpme kahvaltı', 'Köy peyniri, bal kaymak, zeytin', 'Beyaz peynir, siyah ve yeşil zeytin, bal, kaymak, domates, salatalık, ekmek', 'Süt, gluten', '2 kişilik, 15 dakika'], en: ['Turkish breakfast', 'Village cheese, honey, olives', 'White cheese, black and green olives, honey, clotted cream, tomato, cucumber, bread', 'Milk, gluten', 'Serves 2, 15 min'] },
+  { r: 'gozleme', k: 'Kahvaltı', f: 190, tr: ['Otlu gözleme', 'Ispanak, beyaz peynir', 'El açması yufka, ıspanak, beyaz peynir, tereyağı', 'Gluten, süt', '1 kişilik, 10 dakika'], en: ['Herb gözleme', 'Spinach, white cheese', 'Hand-rolled dough, spinach, white cheese, butter', 'Gluten, milk', 'Serves 1, 10 min'] },
+  { r: 'simit', k: 'Kahvaltı', f: 140, tr: ['Peynirli simit', 'Domates ve beyaz peynirle', 'Susamlı simit, beyaz peynir, domates', 'Gluten, susam, süt', '1 adet, 5 dakika'], en: ['Simit with cheese', 'Tomato and white cheese', 'Sesame simit, white cheese, tomato', 'Gluten, sesame, milk', '1 piece, 5 min'] },
+  { r: 'avokado', k: 'Kahvaltı', f: 230, tr: ['Avokadolu tost', 'Poşe yumurtalı', 'Ekşi mayalı ekmek, avokado, poşe yumurta, turp, filiz, limon', 'Gluten, yumurta', '1 kişilik, 10 dakika'], en: ['Avocado toast', 'With a poached egg', 'Sourdough bread, avocado, poached egg, radish, sprouts, lemon', 'Gluten, egg', 'Serves 1, 10 min'] },
+  { r: 'mercimek', k: 'Yemekler', f: 120, tr: ['Mercimek çorbası', 'Limon ve naneyle', 'Kırmızı mercimek, soğan, havuç, tereyağı, nane, pul biber', 'Süt', '1 kâse, 5 dakika'], en: ['Lentil soup', 'With lemon and mint', 'Red lentils, onion, carrot, butter, mint, chilli flakes', 'Milk', '1 bowl, 5 min'] },
+  { r: 'kofte', k: 'Yemekler', f: 340, cok: 1, tr: ['Izgara köfte', 'Pilav, közlenmiş biber', 'Dana kıyma, soğan, baharat, şehriyeli pilav, domates, biber', 'Gluten, süt', '1 kişilik, 20 dakika'], en: ['Grilled köfte', 'Rice, roasted pepper', 'Minced beef, onion, spices, rice with orzo, tomato, pepper', 'Gluten, milk', 'Serves 1, 20 min'] },
+  { r: 'manti', k: 'Yemekler', f: 290, tr: ['El mantısı', 'Sarımsaklı yoğurtla', 'Hamur, dana kıyma, sarımsaklı yoğurt, tereyağı, pul biber, nane', 'Gluten, yumurta, süt', '1 kişilik, 18 dakika'], en: ['Turkish mantı', 'With garlic yogurt', 'Dough, minced beef, garlic yogurt, butter, chilli flakes, mint', 'Gluten, egg, milk', 'Serves 1, 18 min'] },
+  { r: 'salata', k: 'Yemekler', f: 260, tr: ['Tavuklu salata', 'Izgara tavuk, mevsim yeşilliği', 'Izgara tavuk, marul, kiraz domates, salatalık, zeytinyağı, limon', 'Bilinen alerjen yok', '1 kişilik, 12 dakika'], en: ['Chicken salad', 'Grilled chicken, greens', 'Grilled chicken, lettuce, cherry tomato, cucumber, olive oil, lemon', 'No listed allergens', 'Serves 1, 12 min'] },
+  { r: 'burger', k: 'Yemekler', f: 360, tr: ['Nar burger', 'Çedarlı, patatesle', 'Dana köfte, çedar peyniri, marul, domates, burger ekmeği, patates', 'Gluten, süt, yumurta', '1 kişilik, 18 dakika'], en: ['Nar burger', 'Cheddar, with fries', 'Beef patty, cheddar, lettuce, tomato, burger bun, fries', 'Gluten, milk, egg', 'Serves 1, 18 min'] },
+  { r: 'baklava', k: 'Tatlılar', f: 240, tr: ['Baklava', 'Antep fıstıklı, 3 dilim', 'İnce yufka, Antep fıstığı, tereyağı, şerbet', 'Gluten, fıstık, süt', '3 dilim'], en: ['Baklava', 'Pistachio, 3 pieces', 'Thin pastry, pistachio, butter, syrup', 'Gluten, pistachio, milk', '3 pieces'] },
+  { r: 'cheesecake', k: 'Tatlılar', f: 210, tr: ['Cheesecake', 'Yanık üstlü', 'Krem peynir, yumurta, krema, şeker', 'Süt, yumurta', '1 dilim'], en: ['Cheesecake', 'Basque style', 'Cream cheese, eggs, cream, sugar', 'Milk, egg', '1 slice'] },
+  { r: 'kahve', k: 'İçecekler', f: 95, cok: 1, tr: ['Türk kahvesi', 'Yanında lokumla', 'İnce çekilmiş kahve, su. Şekerini siz seçersiniz: sade, orta, şekerli. Yanında güllü lokum.', 'Bilinen alerjen yok', '1 fincan, 6 dakika'], en: ['Turkish coffee', 'With Turkish delight', 'Finely ground coffee, water. Choose plain, medium or sweet. Served with rose Turkish delight.', 'No listed allergens', '1 cup, 6 min'] },
+  { r: 'portakal', k: 'İçecekler', f: 130, tr: ['Portakal suyu', 'Taze sıkılmış', 'Portakal. Şeker ve su eklenmez.', 'Bilinen alerjen yok', '1 bardak, 4 dakika'], en: ['Orange juice', 'Freshly squeezed', 'Oranges. No added sugar or water.', 'No listed allergens', '1 glass, 4 min'] }
 ];
-const KAT = { Hepsi: 'All', Kahveler: 'Coffee', 'Kahvaltı': 'Breakfast', 'Tatlılar': 'Desserts', 'Soğuk': 'Cold' };
-let dil = 'tr', kat = 'Hepsi';
-const kucuk = s => s.toLocaleLowerCase('tr');
+const KAT = { Hepsi: 'All', 'Kahvaltı': 'Breakfast', Yemekler: 'Mains', 'Tatlılar': 'Desserts', 'İçecekler': 'Drinks' };
+const YAZI = {
+  tr: { cok: 'Çok sevilen', masa: 'Masa 7', oneri: 'Bugünün önerisi', yok: 'Bu aramada ürün yok', ara: 'Menüde ara', ic: 'İçindekiler', al: 'Alerjen', por: 'Porsiyon ve süre', kapat: 'Kapat' },
+  en: { cok: 'Popular', masa: 'Table 7', oneri: "Today's pick", yok: 'Nothing found', ara: 'Search the menu', ic: 'Ingredients', al: 'Allergens', por: 'Portion and time', kapat: 'Close' }
+};
+const GUNUN = MENU.find(u => u.r === 'manti');
+let dil = 'tr', kat = 'Hepsi', sonUrun = null;
+const kucuk = s => s.toLocaleLowerCase('tr'), detay = $('#urun-detay');
+const fiyat = u => `<b data-f="${u.r}">${tl(u.f)}</b>`;
 function menuCiz() {
   $('#kategoriler').innerHTML = Object.keys(KAT).map(k => `<button type="button" data-k="${k}" aria-pressed="${k === kat}">${dil === 'tr' ? k : KAT[k]}</button>`).join('');
+  $('#masa-no').textContent = YAZI[dil].masa;
   urunCiz();
 }
 function urunCiz() {
-  const q = kucuk($('#ara').value.trim());
-  const l = MENU.filter(u => (kat === 'Hepsi' || u.k === kat) && kucuk([...u.tr, ...u.en].join(' ')).includes(q));
-  $('#urunler').innerHTML = l.map((u, i) => `<div class="urun" style="--i:${i * .06}s"><img src="img/${u.r}.jpg" alt=""><h4>${u[dil][0]}</h4><small>${u[dil][1]}</small><b data-f="${u.r}">${tl(u.f)}</b></div>`).join('') || `<p class="bos-sonuc">${dil === 'tr' ? 'Bu aramada ürün yok' : 'Nothing found'}</p>`;
+  const y = YAZI[dil], q = kucuk($('#ara').value.trim());
+  const l = MENU.filter(u => (kat === 'Hepsi' || u.k === kat) && kucuk([...u.tr.slice(0, 3), ...u.en.slice(0, 3)].join(' ')).includes(q));
+  let h = '', son = '';
+  if (kat === 'Hepsi' && !q) h = `<button type="button" class="gunun" data-r="${GUNUN.r}"><img src="img/${GUNUN.r}.jpg" alt=""><span><small>${y.oneri}</small><strong>${GUNUN[dil][0]}</strong>${fiyat(GUNUN)}</span></button>`;
+  l.forEach((u, i) => {
+    if (u.k !== son) { son = u.k; h += `<h4 class="kbas">${dil === 'tr' ? u.k : KAT[u.k]}</h4>`; }
+    h += `<button type="button" class="urun" data-r="${u.r}" style="--i:${Math.min(i, 6) * .05}s"><span class="foto"><img src="img/${u.r}.jpg" alt="" loading="lazy">${u.cok ? `<em>${y.cok}</em>` : ''}</span><strong>${u[dil][0]}</strong><small>${u[dil][1]}</small>${fiyat(u)}</button>`;
+  });
+  $('#urunler').innerHTML = h || `<p class="bos-sonuc">${y.yok}</p>`;
 }
-$('#kategoriler').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { kat = b.dataset.k; $$('#kategoriler button').forEach(x => x.setAttribute('aria-pressed', x === b)); urunCiz(); } });
-$('#ara').addEventListener('input', urunCiz);
-$('#dil').onclick = () => { dil = dil === 'tr' ? 'en' : 'tr'; $('#dil').textContent = dil === 'tr' ? 'EN' : 'TR'; $('#ara').placeholder = dil === 'tr' ? 'Menüde ara' : 'Search the menu'; menuCiz(); };
+function detayAc(u) {
+  const y = YAZI[dil], d = u[dil]; sonUrun = u;
+  detay.innerHTML = `<div class="kart"><button type="button" class="kapat" aria-label="${y.kapat}">×</button><img src="img/${u.r}.jpg" alt=""><div class="bilgi"><h4>${d[0]}</h4>${fiyat(u)}<p>${d[1]}</p><dl><dt>${y.ic}</dt><dd>${d[2]}</dd><dt>${y.al}</dt><dd>${d[3]}</dd><dt>${y.por}</dt><dd>${d[4]}</dd></dl></div></div>`;
+  detay.setAttribute('aria-label', d[0]); detay.hidden = false; $('.kapat', detay).focus({ preventScroll: true });
+}
+function detayKapat() {
+  if (detay.hidden) return;
+  detay.hidden = true; const b = $(`#urunler .urun[data-r=${sonUrun.r}]`); if (b) b.focus({ preventScroll: true });
+}
+$('#urunler').addEventListener('click', e => { const b = e.target.closest('[data-r]'); if (b) detayAc(MENU.find(u => u.r === b.dataset.r)); });
+detay.addEventListener('click', e => { if (e.target === detay || e.target.closest('.kapat')) detayKapat(); });
+$('#demo').addEventListener('keydown', e => { if (e.key === 'Escape') detayKapat(); });
+$('#kategoriler').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { kat = b.dataset.k; $$('#kategoriler button').forEach(x => x.setAttribute('aria-pressed', x === b)); urunCiz(); $('#urunler').scrollTop = 0; } });
+$('#ara').addEventListener('input', () => { if (kat !== 'Hepsi') { kat = 'Hepsi'; menuCiz(); } else urunCiz(); }); // arama bütün kategorilerde
+$('#dil').onclick = () => { dil = dil === 'tr' ? 'en' : 'tr'; $('#dil').textContent = dil === 'tr' ? 'EN' : 'TR'; $('#ara').placeholder = YAZI[dil].ara; menuCiz(); };
 menuCiz();
-$('#fiyatlar').innerHTML = MENU.slice(0, 3).map(u => `<div class="fsatir"><span>${u.tr[0]}</span><button type="button" data-u="${u.r}" data-y="-5" aria-label="${u.tr[0]} fiyatını düşür">−</button><output>${tl(u.f)}</output><button type="button" data-u="${u.r}" data-y="5" aria-label="${u.tr[0]} fiyatını artır">+</button></div>`).join('');
+$('#fiyatlar').innerHTML = ['menemen', 'serpme', 'kahve'].map(r => MENU.find(u => u.r === r)).map(u => `<div class="fsatir"><span>${u.tr[0]}</span><button type="button" data-u="${u.r}" data-y="-5" aria-label="${u.tr[0]} fiyatını düşür">−</button><output>${tl(u.f)}</output><button type="button" data-u="${u.r}" data-y="5" aria-label="${u.tr[0]} fiyatını artır">+</button></div>`).join('');
 $('#fiyatlar').addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
   const u = MENU.find(x => x.r === b.dataset.u); u.f = Math.max(5, u.f + +b.dataset.y);
   $('output', b.parentNode).textContent = tl(u.f);
-  if (!$(`[data-f=${u.r}]`)) { kat = 'Hepsi'; $('#ara').value = ''; menuCiz(); }
-  const f = $(`[data-f=${u.r}]`); f.textContent = tl(u.f); f.classList.remove('oynadi'); void f.offsetWidth; f.classList.add('oynadi');
+  if (sonUrun !== u) detay.hidden = true;
+  if (!$(`.urun[data-r=${u.r}]`)) { kat = 'Hepsi'; $('#ara').value = ''; menuCiz(); }
+  $$(`[data-f=${u.r}]`).forEach(f => { f.textContent = tl(u.f); f.classList.remove('oynadi'); void f.offsetWidth; f.classList.add('oynadi'); });
+  const kutu = $('#urunler'), k = $(`.urun[data-r=${u.r}]`); // değişen ürün telefonda görünsün
+  kutu.scrollTo({ top: kutu.scrollTop + k.getBoundingClientRect().top - kutu.getBoundingClientRect().top - 60, behavior: az ? 'auto' : 'smooth' });
 });
 
 /* ---------- Fiyat hesabı ---------- */
