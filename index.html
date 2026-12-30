@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Dokun Açılsın</title>
+<meta name="description" content="Masanız ve kasanız için NFC ve QR kodlu standlar. Müşteri telefonunu dokundurur, menünüz, yorum sayfanız ya da bağlantılarınız açılır.">
+<meta name="theme-color" content="#fbf3df">
+<meta name="apple-mobile-web-app-title" content="Dokun Açılsın">
+<link rel="manifest" href="uygulama.webmanifest">
+<link rel="icon" href="img/ikon.png"><link rel="apple-touch-icon" href="img/ikon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400..800&family=Gloock&family=Playfair+Display:ital,wght@1,700&display=swap">
+<link rel="stylesheet" href="css/style.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+
+<header id="ust">
+  <a class="logo" href="#giris"><svg class="amblem" viewBox="0 0 40 40" aria-hidden="true"><path d="M7 5h9a15 15 0 0 1 0 30H7z"/><path class="nfc" d="M13.08 15.25A6.6 6.6 0 0 1 13.08 24.75"/><path class="nfc" d="M17.25 10.94A12.6 12.6 0 0 1 17.25 29.06"/></svg>Dokun Açılsın</a>
+  <nav aria-label="Ana menü">
+    <a href="#hikaye">Nasıl çalışır</a>
+    <a href="#deneyin">Örnek menü</a>
+    <a href="#paketler">Paketler</a>
+    <a href="#tasarimlar">Standınızı tasarlayın</a>
+  </nav>
+  <a class="btn kucuk" href="#teklif">Teklif alın</a>
+</header>
+
+<main>
+
+<!-- 1. GİRİŞ -->
+<section id="giris">
+  <div class="sahne" aria-hidden="true">
+    <img src="img/kapak-kapali.jpg" alt="">
+    <img class="acik" src="img/kapak-acik.jpg" alt="">
+    <svg viewBox="0 0 1366 768" preserveAspectRatio="xMidYMid slice"><g><circle cx="703" cy="471" r="16"/><circle cx="703" cy="471" r="16"/><circle cx="703" cy="471" r="16"/></g></svg>
+  </div>
+  <div class="yazi">
+    <h1><span class="satir"><span>Dokun,</span></span> <span class="satir"><span>açılsın.</span></span></h1>
+    <p>Masanız ve kasanız için NFC ve QR kodlu standlar. Müşteri telefonunu dokundurur, menünüz ekranında açılır.</p>
+    <div class="dugmeler"><a class="btn" href="#teklif">Teklif alın</a><a class="btn bos" href="#deneyin">Örnek menüyü deneyin</a></div>
+  </div>
+</section>
+
+<!-- 2. HİKÂYE: kaydırdıkça ilerler -->
+<section id="hikaye" aria-label="Nasıl çalışır">
+  <div class="yapiskan">
+    <div class="anlat">
+      <article class="on">
+        <h2>Masada: menünüz açılır</h2>
+        <p>Müşteri oturur, telefonunu standa yaklaştırır. Garson beklemeden ürünlere, fotoğraflara ve fiyatlara bakar.</p>
+      </article>
+      <article>
+        <h2>Kasada: sizi takip eder</h2>
+        <p>Ödeme bitti, müşteri memnun. Stand onu Instagram hesabınıza ya da Google yorum sayfanıza götürür. Hangisi olacağını siz seçersiniz.</p>
+      </article>
+      <article>
+        <h2>Salonda: randevusunu alır</h2>
+        <p>Hizmetleriniz ve süreleri tek ekranda durur. Müşteri bir sonraki randevusunu çıkmadan ayarlar.</p>
+      </article>
+      <article>
+        <h2>Otelde: her şeyi oradan bulur</h2>
+        <p>Wi-Fi şifresi, kahvaltı saati, oda servisi. Misafir resepsiyonu aramadan hepsine ulaşır.</p>
+      </article>
+      <p class="not">Uygulama indirmek gerekmez. Dokunma, NFC destekleyen telefonlarda çalışır; diğerleri QR kodu okutur.</p>
+    </div>
+    <div class="masa">
+      <div class="standlar">
+        <figure><img loading="lazy" src="img/stand-nar.jpg" alt="Nar Kafe için narlı stand tasarımı"></figure>
+        <figure><img loading="lazy" src="img/stand-moka.jpg" alt="Moka için kahve desenli stand tasarımı"></figure>
+        <figure><img loading="lazy" src="img/stand-nil.jpg" alt="Nil kuaför için pembe stand tasarımı"></figure>
+        <figure><img loading="lazy" src="img/stand-liman.jpg" alt="Liman otel için palmiyeli stand tasarımı"></figure>
+      </div>
+      <div class="dalga" aria-hidden="true"><i></i><i></i><i></i></div>
+      <div class="tel" aria-hidden="true">
+        <div class="ekran">
+          <div class="kilit"><b>20:45</b><span>Standa yaklaştırın</span></div>
+          <div class="sayfa mini-menu">
+            <h3>Nar Kafe</h3><img src="img/kafe.jpg" alt="">
+            <ul>
+              <li><img src="img/kahve.jpg" alt=""><span>Türk kahvesi<b>95 TL</b></span></li>
+              <li><img src="img/portakal.jpg" alt=""><span>Portakal suyu<b>130 TL</b></span></li>
+              <li><img src="img/baklava.jpg" alt=""><span>Baklava<b>240 TL</b></span></li>
+              <li><img src="img/gozleme.jpg" alt=""><span>Otlu gözleme<b>190 TL</b></span></li>
+            </ul>
+          </div>
+          <div class="sayfa profil">
+            <div class="pp">m</div><h3>moka.kahve</h3><p>Kahve ve tatlı</p><span class="takip"></span>
+            <div class="izgara"><img src="img/kahve.jpg" alt=""><img src="img/cheesecake.jpg" alt=""><img loading="lazy" src="img/kasa.jpg" alt=""><img src="img/baklava.jpg" alt=""><img src="img/kafe.jpg" alt=""><img src="img/portakal.jpg" alt=""></div>
+          </div>
+          <img class="sayfa" src="img/ekran-nil.jpg" alt="">
+          <img class="sayfa" src="img/ekran-otel.jpg" alt="">
+        </div>
+      </div>
+    </div>
+    <div class="ilerleme" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  </div>
+</section>
+
+<!-- 3. FİLM -->
+<section id="film">
+  <div class="baslik gel"><h2>On beş saniyede görün</h2></div>
+  <div class="perde"><video id="tanitim" src="video/tanitim.mp4" poster="video/afis.jpg" muted loop playsinline controls preload="metadata" aria-label="Telefonun standa dokunup menüyü ve Instagram sayfasını açtığı kısa film"></video><button type="button" id="ses" aria-pressed="false">Sesi aç</button></div>
+</section>
+
+<!-- 4. CANLI DEMO -->
+<section id="deneyin">
+  <div class="ic">
+    <div class="sol">
+      <h2 class="gel">Kendiniz deneyin</h2>
+      <p class="gel">Bu telefondaki menü çalışıyor. Kategorilere dokunun, arama yapın, dili değiştirin.</p>
+      <div class="patron gel">
+        <h3>Şimdi patron sizsiniz</h3>
+        <p>Fiyatı buradan değiştirin, telefondaki menüye bakın.</p>
+        <div id="fiyatlar"></div>
+      </div>
+      <p class="gel kucukyazi">Yeniden baskı yok, stand aynı kalır. Nar Kafe ve ürünleri örnektir.</p>
+    </div>
+    <div class="tel buyuk gel">
+      <div class="ekran" id="demo">
+        <div class="ustbar"><strong>Nar Kafe</strong><button id="dil" type="button" aria-label="Dili değiştir">EN</button></div>
+        <label class="ara"><span class="gizli">Menüde ara</span><input id="ara" type="search" placeholder="Menüde ara" autocomplete="off"></label>
+        <div class="kategoriler" id="kategoriler" role="group" aria-label="Kategoriler"></div>
+        <div class="urunler" id="urunler" aria-live="polite"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 6. KASADA / MASADA -->
+<section id="yerinde">
+  <div class="baslik gel"><h2>Yerinde böyle durur</h2></div>
+  <div class="ikifoto">
+    <figure class="gel"><div><img loading="lazy" src="img/kasa.jpg" alt="Kafe kasasında ödeme cihazının yanında duran stand"></div><figcaption><h3>Kasada</h3><p>Ödeme cihazının hemen yanında. Müşteri kartını okuturken standı görür, telefonunu bir kez dokundurur.</p></figcaption></figure>
+    <figure class="gel"><div><img loading="lazy" src="img/masa.jpg" alt="Restoran masasında kahve fincanının yanında duran stand"></div><figcaption><h3>Masada</h3><p>Az yer kaplar, masanın düzenini bozmaz. Yıpranan kâğıt menü derdi kalmaz.</p></figcaption></figure>
+  </div>
+</section>
+
+<!-- 7. PAKETLER -->
+<section id="paketler">
+  <div class="baslik gel"><h2>Size hangisi uyar?</h2><p>İşletmenizi seçin, uygun paketi gösterelim.</p>
+    <div class="turler" data-turler role="group" aria-label="İşletme türü"></div></div>
+  <div class="paketler">
+    <article class="p1 gel" data-p="Tek Bağlantı"><span class="oneri">Size önerimiz</span><h3>Tek Bağlantı</h3><p class="soru">Yorumum ya da takipçim artsın</p><p class="fiyat">750 TL</p><p class="altfiyat">stand başı</p><h4>Dokununca biri açılır</h4><ul><li>Google yorum sayfanız</li><li>Instagram hesabınız</li><li>Seçtiğiniz başka bir sayfa</li></ul><p class="yer">Kasaya 1 stand</p><a class="btn" href="#tasarimlar" data-paket="Tek Bağlantı">Bunu istiyorum</a></article>
+    <article class="p2 gel" data-p="Hepsi Bir Arada"><span class="oneri">Size önerimiz</span><h3>Hepsi Bir Arada</h3><p class="soru">Bütün bağlantılarım tek ekranda dursun</p><p class="fiyat">1.750 TL</p><p class="altfiyat">stand ve bağlantı sayfası birlikte</p><h4>Dokununca hepsi açılır</h4><ul><li>Google yorum</li><li>Instagram ve sosyal medya</li><li>WhatsApp ve telefon</li><li>Konum ve web siteniz</li><li>Bağlantıları sonradan değiştirme</li></ul><p class="yer">Kasaya 1 stand</p><a class="btn" href="#tasarimlar" data-paket="Hepsi Bir Arada">Bunu istiyorum</a></article>
+    <article class="p3 gel" data-p="Masa Menü"><span class="oneri">Size önerimiz</span><h3>Masa Menü</h3><p class="soru">Menüm müşterinin telefonunda açılsın</p><p class="fiyat">350 TL</p><p class="altfiyat">masa başı, ayrıca menü sayfası 4.900 TL (1 yıllık)</p><h4>Dokununca menünüz açılır</h4><ul><li>Ürün fotoğrafları ve içerikler</li><li>Fiyatları siz güncellersiniz</li><li>Kategoriler ve arama</li><li>Dil seçenekleri</li><li>İlk ürün girişinde yardım</li></ul><p class="yer">Her masaya 1 stand</p><a class="btn" href="#tasarimlar" data-paket="Masa Menü">Bunu istiyorum</a></article>
+  </div>
+  <div class="dahil gel"><h3>Her pakette fiyata dahil</h3><ul><li>Size özel tasarım</li><li>Baskı</li><li>Stand</li><li>QR kod</li><li>NFC kurulumu</li></ul></div>
+  <div class="hesap gel" id="hesap">
+    <div>
+      <label for="masa-sayisi">Kaç masanız var?</label>
+      <output id="masa-yazi" for="masa-sayisi">12 masa</output>
+      <input id="masa-sayisi" type="range" min="1" max="100" value="12">
+      <p id="kademe"></p>
+    </div>
+    <div class="toplam"><span>Masa Menü, ilk yıl toplam</span><strong id="toplam">8.500 TL</strong><p id="dokum"></p></div>
+  </div>
+</section>
+
+<!-- 8. REFERANS -->
+<section id="referans">
+  <div class="ic">
+    <div class="gel">
+      <h2>Trattoria Jovanotti</h2>
+      <p>Avusturya, Sollenau'da bir İtalyan restoranı. Masadaki stand ve telefonda açılan menü aynı tasarım dilinde. Şu an yayında olan gerçek bir örnek.</p>
+      <ul><li>5 dil: Almanca, İtalyanca, İngilizce, Fransızca ve Türkçe</li><li>24 kategoride 200'den fazla ürün</li><li>Menü içinde arama ve beğenilenler listesi</li></ul>
+      <a class="btn" href="https://speiseklick.com/jovanotti/" target="_blank" rel="noopener">Canlı menüyü açın</a>
+      <p class="kucukyazi">Dijital menü bir arkadaşımızın çalışmasıdır.</p>
+    </div>
+    <div class="ikili"><img class="gel" src="img/jovanotti-stand.jpg" alt="Trattoria Jovanotti masa standı"><img class="gel" src="img/jovanotti-telefon.jpg" alt="Trattoria Jovanotti menüsünün telefondaki görünümü"></div>
+  </div>
+</section>
+
+<!-- 9. TASARLA: şablonlar js/sablonlar.js içinde -->
+<section id="tasarimlar">
+  <div class="baslik gel"><h2>Standınızı tasarlayın</h2><p>İşletmenizi seçin, adınızı yazın, standınız hemen görünsün.</p></div>
+  <div class="studyo">
+    <div class="onizleme"><div class="ayak"><button type="button" id="buyuk" class="stand" aria-label="Standa dokunun"></button></div><p>Standa dokunun, ne açıldığını görün</p></div>
+    <div class="araclar">
+      <div class="grup"><h3>İşletmeniz ne?</h3><div class="turler" data-turler role="group" aria-label="İşletme türü"></div></div>
+      <div class="grup"><label for="ad"><h3>İşletmenizin adı</h3></label><input id="ad" maxlength="60" autocomplete="off" placeholder="Standda görünecek isim"></div>
+      <div class="grup"><h3>Tasarım</h3>
+        <div class="bolmeli" id="stiller" role="group" aria-label="Tasarım tarzı"><button type="button" data-s="sade" aria-pressed="true">Sade</button><button type="button" data-s="desenli">Desenli</button><button type="button" data-s="ozel">Bana özel</button></div>
+        <div class="sablonlar" id="sablonlar" role="group" aria-label="Şablonlar"></div>
+        <div class="renkler" id="renkler" role="group" aria-label="Renkler"></div>
+        <div id="ozel-alani" hidden><label for="aciklama">Aklınızdaki tasarımı anlatın</label><textarea id="aciklama" name="aciklama" form="form" rows="3" placeholder="Renkler, desen, logonuz, hoşunuza giden bir örnek"></textarea>
+          <div class="yukle"><input type="file" id="gorsel" accept="image/jpeg,image/png,image/webp" multiple><label for="gorsel"><b>Örnek görsel ekleyin</b><span>Logo, desen ya da beğendiğiniz bir tasarım. En çok 3 görsel.</span></label><div id="gorseller"></div><p id="gorsel-not" class="kucukyazi"></p></div></div>
+      </div>
+      <div class="grup"><h3>Hangi paket?</h3><div class="bolmeli" id="paket-sec" role="group" aria-label="Paket"><button type="button" data-p="Tek Bağlantı">Tek Bağlantı<small>Yorum ya da Instagram</small></button><button type="button" data-p="Hepsi Bir Arada">Hepsi Bir Arada<small>Bütün bağlantılar</small></button><button type="button" data-p="Masa Menü">Masa Menü<small>Dijital menü</small></button></div></div>
+      <div class="grup"><label for="stand-tel"><h3>Standda telefonunuz da yazsın mı?</h3></label><input id="stand-tel" type="tel" inputmode="tel" maxlength="20" placeholder="Boş bırakırsanız yazmaz"></div>
+      <a class="btn" href="#teklif">Bununla devam et</a>
+    </div>
+  </div>
+</section>
+
+<!-- 10. FORM -->
+<section id="teklif">
+  <div class="ic">
+    <div class="sol"><h2 class="gel">Son adım: size ulaşalım</h2><p class="gel">Bilgilerinizi bırakın, tasarımınızı ve net fiyatı size gönderelim. Siz onaylamadan baskıya geçmeyiz.</p>
+      <div class="ozet"><div class="stand" id="kucuk" aria-hidden="true"></div><div><h3>Seçtikleriniz</h3><dl><div><dt>Standdaki isim</dt><dd id="o-ad"></dd></div><div><dt>İşletme türü</dt><dd id="o-tur"></dd></div><div><dt>Tasarım</dt><dd id="o-tasarim"></dd></div><div><dt>Paket</dt><dd id="o-paket"></dd></div><div><dt>Stand sayısı</dt><dd id="o-adet"></dd></div></dl></div>
+      <div class="tutar"><span>Tahmini tutar</span><strong id="o-tutar"></strong><small id="o-dokum"></small></div><a href="#tasarimlar">Seçimleri değiştir</a></div></div>
+    <form id="form" method="POST" novalidate>
+      <div class="alan"><label for="isletme">İşletmenizin adı</label><input id="isletme" name="isletme" required maxlength="60" autocomplete="organization"></div>
+      <div class="alan yarim"><label for="telefon">Size ulaşacağımız telefon</label><input id="telefon" name="telefon" type="tel" required autocomplete="tel" inputmode="tel"></div>
+      <div class="alan yarim"><label for="adet">Kaç stand istiyorsunuz?</label><div class="sayac"><button type="button" data-a="-1" aria-label="Azalt">−</button><input id="adet" name="adet" type="number" min="1" max="500" value="1" required inputmode="numeric"><button type="button" data-a="1" aria-label="Artır">+</button></div><p id="adet-not" class="kucukyazi"></p></div>
+      <div class="alan"><label for="adres">Adresiniz</label><textarea id="adres" name="adres" rows="2" autocomplete="street-address"></textarea></div>
+      <div class="alan"><label for="email">E-posta <small>isteğe bağlı</small></label><input id="email" name="email" type="email" autocomplete="email"></div>
+      <input type="hidden" name="isletme_turu"><input type="hidden" name="paket"><input type="hidden" name="tasarim"><input type="hidden" name="standda_yazan"><input type="hidden" name="gorsel_notu"><input type="hidden" name="tahmini_tutar">
+      <input class="tuzak" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <div class="alan"><button class="btn" id="gonder" type="submit">Talebimi gönder</button><p id="durum" role="status"></p><p class="kucukyazi">Bilgilerinizi yalnızca size teklif hazırlamak için kullanırız.</p></div>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="alt"><a class="imza" href="#giris"><svg class="amblem" viewBox="0 0 40 40" aria-hidden="true"><path d="M7 5h9a15 15 0 0 1 0 30H7z"/><path class="nfc" d="M13.08 15.25A6.6 6.6 0 0 1 13.08 24.75"/><path class="nfc" d="M17.25 10.94A12.6 12.6 0 0 1 17.25 29.06"/></svg><span>Dokun Açılsın</span></a>
+  <nav aria-label="Alt menü"><a href="#hikaye">Nasıl çalışır</a><a href="#paketler">Paketler</a><a href="#tasarimlar">Standınızı tasarlayın</a><a href="#teklif">Teklif alın</a></nav></div>
+  <div class="alt ince"><p>Masanız ve kasanız için NFC ve QR kodlu standlar</p><div id="iletisim"></div></div>
+</footer>
+<nav id="sekmeler" aria-label="Uygulama menüsü">
+  <a href="#giris" class="on"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v8a1.5 1.5 0 0 1-1.500 1.500H15v-6H9v6H5.500A1.500 1.500 0 0 1 4 19z"/></svg>Ana sayfa</a>
+  <a href="#paketler"><svg viewBox="0 0 24 24"><path d="M4 8l8-4 8 4v8l-8 4-8-4zM4 8l8 4 8-4M12 12v8"/></svg>Paketler</a>
+  <a href="#deneyin" class="orta"><span><svg viewBox="0 0 24 24"><path d="M7 9.500a6 6 0 0 1 0 5M11 7a11 11 0 0 1 0 10M15 4.500a16 16 0 0 1 0 15"/></svg></span>Dene</a>
+  <a href="#tasarimlar"><svg viewBox="0 0 24 24"><rect x="4" y="3.500" width="10" height="14" rx="2"/><path d="M17 7l2 .6a1.800 1.800 0 0 1 1.200 2.200l-2.600 9a1.800 1.800 0 0 1-2.200 1.200L9 18"/></svg>Tasarla</a>
+  <a href="#teklif"><svg viewBox="0 0 24 24"><path d="M5 4h14v16H5zM8.500 9h7M8.500 13h7M8.500 17h4"/></svg>Teklif</a>
+</nav>
+<div id="bildirim" role="status"></div>
+<a id="wa" class="btn" hidden target="_blank" rel="noopener">WhatsApp'tan yazın</a>
+
+<script src="js/ayarlar.js"></script>
+<script src="js/sablonlar.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

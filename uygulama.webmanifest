@@ -1,0 +1,10 @@
+{
+  "name": "Dokun Açılsın",
+  "short_name": "Dokun Açılsın",
+  "lang": "tr",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#fbf3df",
+  "theme_color": "#fbf3df",
+  "icons": [{ "src": "img/ikon.png", "sizes": "512x512", "type": "image/png" }]
+}
