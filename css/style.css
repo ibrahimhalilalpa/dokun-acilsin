@@ -356,6 +356,12 @@ footer nav{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 34px;margi
 #cek-yazi{opacity:0;transform:translateY(-4px);transition:opacity .2s,transform .25s}.hazir #cek-yazi{opacity:1;transform:none}
 /* alt menü: dokunulabilir yuvarlaklar */
 footer nav{gap:0 clamp(16px,6vw,44px)}footer nav a{display:flex;flex-direction:column;align-items:center;gap:9px;min-width:86px;padding:8px 0;-webkit-tap-highlight-color:transparent}footer nav a:hover,.dip a:hover{text-decoration:none}
-footer nav i,.dip a{display:grid;place-items:center;border-radius:50%;border:1.500px solid #fbf3df4d;background:#fbf3df12;transition:transform .18s,background .18s,border-color .18s}footer nav i{width:54px;height:54px}.dip a{width:46px;height:46px;padding:0}
-footer nav svg,.dip a svg{width:23px;fill:none;stroke:var(--krem);stroke-width:1.900;stroke-linecap:round;stroke-linejoin:round}
-footer nav a:hover i,.dip a:hover{background:#fbf3df26;border-color:#fbf3df80}footer nav a:active i,.dip a:active{transform:scale(.9);background:var(--nar);border-color:var(--nar)}
+footer nav i{display:grid;place-items:center;border-radius:50%;border:1.500px solid #fbf3df4d;background:#fbf3df12;transition:transform .18s,background .18s,border-color .18s}footer nav i{width:54px;height:54px}
+footer nav svg,.dip b svg{width:23px;fill:none;stroke:var(--krem);stroke-width:1.900;stroke-linecap:round;stroke-linejoin:round}
+footer nav a:hover i{background:#fbf3df26;border-color:#fbf3df80}footer nav a:active i{transform:scale(.9);background:var(--nar);border-color:var(--nar)}
+/* başa dön: çevresinde yazısı dönen mühür */
+.dip a{position:relative;display:grid;place-items:center;width:96px;height:96px;padding:0;-webkit-tap-highlight-color:transparent}
+.cevre{position:absolute;inset:0;width:100%;height:100%;overflow:visible;animation:cevir 18s linear infinite}.cevre path{fill:none}.cevre text{fill:var(--krem);opacity:.78;font:600 11px "DM Sans",sans-serif;white-space:pre}@keyframes cevir{to{transform:rotate(360deg)}}
+.dip b{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:var(--krem);overflow:hidden;transition:transform .2s,background .2s}.dip b svg{width:21px;stroke:var(--koyu);stroke-width:2.200;animation:yuksel 3.2s infinite}
+@keyframes yuksel{0%,62%{transform:none;opacity:1}74%{transform:translateY(-26px);opacity:0}75%{transform:translateY(26px);opacity:0}90%,100%{transform:none;opacity:1}}
+.dip a:hover b{transform:scale(1.08)}.dip a:active b{transform:scale(.9);background:var(--nar)}.dip a:active b svg{stroke:var(--krem)}
