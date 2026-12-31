@@ -2,7 +2,7 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,viewport-fit=cover">
 <title>Dokun Açılsın</title>
 <meta name="description" content="Masanız ve kasanız için NFC ve QR kodlu standlar. Müşteri telefonunu dokundurur, menünüz, yorum sayfanız ya da bağlantılarınız açılır.">
 <link rel="canonical" href="https://dokun-acilsin.vercel.app/">
@@ -17,13 +17,13 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Kafe masasında NFC ve QR kodlu stand, yanında menüsü açılmış telefon">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#fbf3df">
+<meta name="theme-color" content="#f8f2e7">
 <meta name="apple-mobile-web-app-title" content="Dokun Açılsın">
 <link rel="manifest" href="uygulama.webmanifest">
 <link rel="icon" href="img/ikon.png"><link rel="apple-touch-icon" href="img/ikon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400..800&family=Gloock&family=Playfair+Display:ital,wght@1,700&display=swap">
-<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/style.css?v=20261231c">
 <script>document.documentElement.classList.add('js','acilis','bekle')</script>
 </head>
 <body>
@@ -154,7 +154,8 @@
 <!-- 3. FİLM -->
 <section id="film">
   <div class="baslik gel"><h2>On beş saniyede görün</h2></div>
-  <div class="perde"><video id="tanitim" src="video/tanitim.mp4" poster="video/afis.jpg" muted loop playsinline controls preload="metadata" aria-label="Telefonun standa dokunup menüyü ve Instagram sayfasını açtığı kısa film"></video><button type="button" id="ses" aria-pressed="false">Sesi aç</button></div>
+  <div class="perde"><video id="tanitim" src="video/tanitim.mp4" poster="video/afis.jpg" muted loop playsinline controls preload="metadata" aria-label="Telefonun standa dokunup menüyü ve Instagram sayfasını açtığı kısa film"></video></div>
+  <button type="button" id="ses" aria-pressed="false">Sesi aç</button>
 </section>
 
 <!-- 4. CANLI DEMO -->
@@ -172,6 +173,7 @@
     </div>
     <div class="tel buyuk gel">
       <div class="ekran" id="demo">
+        <div class="durumcubugu" aria-hidden="true"><b>20:45</b><svg viewBox="0 0 66 14"><path d="M1 10.500h2.500V13H1zM5.500 8H8v5H5.500zM10 5h2.500v8H10zM14.500 2H17v11h-2.500z"/><path d="M29 3.200c-2.700 0-5.100 1-6.900 2.700l1.500 1.600A7.800 7.800 0 0 1 29 5.400c2.100 0 4 .8 5.400 2.100l1.500-1.600A10 10 0 0 0 29 3.200zm0 4.300c-1.500 0-2.900.6-3.900 1.600L29 13l3.900-3.900A5.500 5.500 0 0 0 29 7.500z"/><path d="M43 2h17a3 3 0 0 1 3 3v5a3 3 0 0 1-3 3H43a3 3 0 0 1-3-3V5a3 3 0 0 1 3-3zm0 1.200A1.800 1.800 0 0 0 41.200 5v5a1.800 1.800 0 0 0 1.800 1.800h17a1.800 1.800 0 0 0 1.800-1.800V5A1.800 1.800 0 0 0 60 3.200zM43.200 4.400h13.600v6.200H43.200zM64 6h1.200v3H64z"/></svg></div>
         <div class="ustbar"><strong>Nar Kafe<small id="masa-no">Masa 7</small></strong><button id="dil" type="button" aria-label="Dili değiştir">EN</button></div>
         <label class="ara"><span class="gizli">Menüde ara</span><input id="ara" type="search" placeholder="Menüde ara" autocomplete="off"></label>
         <div class="kategoriler" id="kategoriler" role="group" aria-label="Kategoriler"></div>
@@ -235,16 +237,16 @@
     <div class="onizleme"><div class="ayak"><button type="button" id="buyuk" class="stand" aria-label="Standa dokunun"></button></div><p>Standa dokunun, ne açıldığını görün</p></div>
     <div class="araclar">
       <div class="grup"><h3>İşletmeniz ne?</h3><div class="turler" data-turler role="group" aria-label="İşletme türü"></div></div>
-      <div class="grup"><label for="ad"><h3>İşletmenizin adı</h3></label><input id="ad" maxlength="60" autocomplete="off" placeholder="Standda görünecek isim"></div>
+      <div class="grup"><label for="ad"><h3>İşletmenizin adı</h3></label><input id="ad" minlength="2" maxlength="40" autocomplete="off" placeholder="Standda görünecek isim"><p class="sayi" id="ad-sayi" aria-live="off"></p></div>
       <div class="grup"><h3>Tasarım</h3>
         <div class="bolmeli" id="stiller" role="group" aria-label="Tasarım tarzı"><button type="button" data-s="sade" aria-pressed="true">Sade</button><button type="button" data-s="desenli">Desenli</button><button type="button" data-s="ozel">Bana özel</button></div>
         <div class="sablonlar" id="sablonlar" role="group" aria-label="Şablonlar"></div>
         <div class="renkler" id="renkler" role="group" aria-label="Renkler"></div>
-        <div id="ozel-alani" hidden><label for="aciklama">Aklınızdaki tasarımı anlatın</label><textarea id="aciklama" name="aciklama" form="form" rows="3" placeholder="Renkler, desen, logonuz, hoşunuza giden bir örnek"></textarea>
+        <div id="ozel-alani" hidden><label for="aciklama">Aklınızdaki tasarımı anlatın</label><textarea id="aciklama" name="aciklama" form="form" rows="3" maxlength="600" placeholder="Renkler, desen, logonuz, hoşunuza giden bir örnek"></textarea>
           <div class="yukle"><input type="file" id="gorsel" accept="image/jpeg,image/png,image/webp" multiple><label for="gorsel"><b>Örnek görsel ekleyin</b><span>Logo, desen ya da beğendiğiniz bir tasarım. En çok 3 görsel.</span></label><div id="gorseller"></div><p id="gorsel-not" class="kucukyazi"></p></div></div>
       </div>
       <div class="grup"><h3>Hangi paket?</h3><div class="bolmeli" id="paket-sec" role="group" aria-label="Paket"><button type="button" data-p="Tek Bağlantı">Tek Bağlantı<small>Yorum ya da Instagram</small></button><button type="button" data-p="Hepsi Bir Arada">Hepsi Bir Arada<small>Bütün bağlantılar</small></button><button type="button" data-p="Masa Menü">Masa Menü<small>Dijital menü</small></button></div></div>
-      <div class="grup"><label for="stand-tel"><h3>Standda telefonunuz da yazsın mı?</h3></label><input id="stand-tel" type="tel" inputmode="tel" maxlength="20" placeholder="Boş bırakırsanız yazmaz"></div>
+      <div class="grup"><label for="stand-tel"><h3>Standda telefonunuz da yazsın mı?</h3></label><input id="stand-tel" type="tel" inputmode="numeric" maxlength="19" autocomplete="off" placeholder="Boş bırakırsanız yazmaz"></div>
       <a class="btn" href="#teklif">Bununla devam et</a>
     </div>
   </div>
@@ -261,11 +263,11 @@
         <a href="#tasarimlar">Seçimleri değiştir</a>
       </div></div>
     <form id="form" method="POST" novalidate>
-      <div class="alan"><label for="isletme">İşletmenizin adı</label><input id="isletme" name="isletme" required maxlength="60" autocomplete="organization"></div>
-      <div class="alan yarim"><label for="telefon">Size ulaşacağımız telefon</label><input id="telefon" name="telefon" type="tel" required autocomplete="tel" inputmode="tel"></div>
+      <div class="alan"><label for="isletme">İşletmenizin adı</label><input id="isletme" name="isletme" required minlength="2" maxlength="40" autocomplete="organization"></div>
+      <div class="alan yarim"><label for="telefon">Size ulaşacağımız telefon</label><input id="telefon" name="telefon" type="tel" required autocomplete="tel" inputmode="numeric" maxlength="19" placeholder="0532 000 00 00"></div>
       <div class="alan yarim"><label for="adet">Kaç stand istiyorsunuz?</label><div class="sayac"><button type="button" data-a="-1" aria-label="Azalt">−</button><input id="adet" name="adet" type="number" min="1" max="500" value="1" required inputmode="numeric"><button type="button" data-a="1" aria-label="Artır">+</button></div><p id="adet-not" class="kucukyazi"></p></div>
-      <div class="alan"><label for="adres">Adresiniz</label><textarea id="adres" name="adres" rows="2" autocomplete="street-address"></textarea></div>
-      <div class="alan"><label for="email">E-posta <small>isteğe bağlı</small></label><input id="email" name="email" type="email" autocomplete="email"></div>
+      <div class="alan"><label for="adres">Adresiniz</label><textarea id="adres" name="adres" rows="2" maxlength="250" autocomplete="street-address"></textarea></div>
+      <div class="alan"><label for="email">E-posta <small>isteğe bağlı</small></label><input id="email" name="email" type="email" maxlength="100" autocomplete="email"></div>
       <input type="hidden" name="isletme_turu"><input type="hidden" name="paket"><input type="hidden" name="tasarim"><input type="hidden" name="standda_yazan"><input type="hidden" name="gorsel_notu"><input type="hidden" name="tahmini_tutar">
       <input class="tuzak" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
       <div class="alan"><button class="btn" id="gonder" type="submit">Talebimi gönder</button><p id="durum" role="status"></p><p class="kucukyazi">Bilgilerinizi yalnızca size teklif hazırlamak için kullanırız.</p></div>
@@ -280,6 +282,8 @@
   <nav aria-label="Alt menü"><a href="#film">Tanıtım filmi</a><a href="#yerinde">Yerinde görün</a><a href="#referans">Referansımız</a></nav>
   <div id="iletisim"></div>
   <div class="dip"><span>© 2026 Dokun Açılsın</span><a href="#giris">Başa dön</a></div>
+  <!-- En altta çekmeye devam edilince gerilerek açılan bölüm -->
+  <div id="cek" aria-hidden="true"><div class="cekic"><i></i><i></i><i></i><svg viewBox="0 0 40 40"><path d="M7 5h9a15 15 0 0 1 0 30H7z"/><path class="nfc" d="M13.08 15.25A6.6 6.6 0 0 1 13.08 24.75"/><path class="nfc" d="M17.25 10.94A12.6 12.6 0 0 1 17.25 29.06"/></svg></div><p id="cek-yazi">Çekmeye devam edin</p></div>
 </footer>
 <nav id="sekmeler" aria-label="Uygulama menüsü">
   <a href="#giris" class="on"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v8a1.5 1.5 0 0 1-1.500 1.500H15v-6H9v6H5.500A1.500 1.500 0 0 1 4 19z"/></svg>Ana sayfa</a>
@@ -291,8 +295,8 @@
 <div id="bildirim" role="status"></div>
 <a id="wa" class="btn" hidden target="_blank" rel="noopener">WhatsApp'tan yazın</a>
 
-<script src="js/ayarlar.js"></script>
-<script src="js/sablonlar.js"></script>
-<script src="js/main.js"></script>
+<script src="js/ayarlar.js?v=20261231c"></script>
+<script src="js/sablonlar.js?v=20261231c"></script>
+<script src="js/main.js?v=20261231c"></script>
 </body>
 </html>

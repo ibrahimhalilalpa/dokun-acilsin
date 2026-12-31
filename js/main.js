@@ -29,7 +29,7 @@ function tutarCiz() {
   $('#adet-not').textContent = masa ? 'Her masaya 1 stand' : 'Tek kasa için 1 stand yeter';
   $('#form').tahmini_tutar.value = tl(t);
 }
-function sablonlariCiz() { // türe ve tarza uyan şablonlar
+function sablonlariCiz() { adSayi(); // türe ve tarza uyan şablonlar
   const l = TUR[d.tur][d.stil === 'desenli' ? 2 : 1];
   if (!l.includes(d.sablon)) d.sablon = l[0];
   $('#sablonlar').hidden = d.stil === 'ozel'; $('#renkler').hidden = d.stil !== 'sade'; $('#ozel-alani').hidden = d.stil !== 'ozel';
@@ -63,8 +63,8 @@ $('#stiller').addEventListener('click', e => { const b = e.target.closest('butto
 $('#sablonlar').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { d.sablon = b.dataset.s; tasarimCiz(); } });
 $('#renkler').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { d.renk = b.dataset.r; tasarimCiz(); } });
 $('#paket-sec').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { d.paket = b.dataset.p; tasarimCiz(); } });
-$('#ad').addEventListener('input', e => { d.ad = e.target.value; $('#isletme').value = d.ad; $('#isletme').classList.remove('hata'); tasarimCiz(); });
-$('#isletme').addEventListener('input', e => { d.ad = e.target.value; $('#ad').value = d.ad; tasarimCiz(); });
+$('#ad').addEventListener('input', e => { d.ad = e.target.value; $('#isletme').value = d.ad; if ($('#isletme').classList.contains('hata')) uyar($('#isletme'), hataBul($('#isletme'))); adSayi(); tasarimCiz(); });
+$('#isletme').addEventListener('input', e => { d.ad = e.target.value; $('#ad').value = d.ad; adSayi(); tasarimCiz(); });
 /* örnek görsel: telefonda küçültülür, önizlemede standın arkasına yerleşir */
 async function kucult(f) {
   const r = await createImageBitmap(f), o = Math.min(1, 1600 / Math.max(r.width, r.height)), k = document.createElement('canvas');
@@ -89,8 +89,52 @@ $('#gorsel').addEventListener('change', async e => {
 });
 $('#gorseller').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { URL.revokeObjectURL(gorseller[b.dataset.i].url); gorseller.splice(b.dataset.i, 1); gorselleriCiz(); } });
 $('#stand-tel').addEventListener('input', e => { d.tel = e.target.value; tasarimCiz(); });
-$('#stand-tel').addEventListener('change', e => { if (!$('#telefon').value) $('#telefon').value = e.target.value; });
+$('#stand-tel').addEventListener('change', e => { if (!$('#telefon').value) $('#telefon').value = telDuzen(e.target.value); });
 $('#buyuk').onclick = () => bildir({ 'Tek Bağlantı': 'Google yorum ya da Instagram sayfanız açılır', 'Hepsi Bir Arada': 'Bütün bağlantılarınız tek sayfada açılır', 'Masa Menü': 'Dijital menünüz açılır' }[d.paket]);
+
+/* ---------- Alan kontrolleri: telefona yalnız rakam girer, isim 2 ile 40 karakter arası ---------- */
+const TELLER = ['telefon', 'stand-tel'];
+function telDuzen(v) { // harfleri atar, 0532 000 00 00 biçimine getirir; yurt dışı için 00 ile başlanır
+  let r = v.replace(/\D/g, ''), g;
+  if (r.startsWith('00')) return r.slice(0, 15);
+  if (r.startsWith('90')) { r = r.slice(0, 12); g = [2, 3, 3, 2, 2]; }
+  else if (r[0] === '0') { r = r.slice(0, 11); g = [4, 3, 2, 2]; }
+  else { r = r.slice(0, 10); g = [3, 3, 2, 2]; }
+  let i = 0; return g.map(n => r.slice(i, i += n)).filter(Boolean).join(' ');
+}
+function telTamam(v) {
+  const r = v.replace(/\D/g, '');
+  return r.length === (r.startsWith('90') ? 12 : r[0] === '0' ? 11 : 10) || (r.startsWith('00') && r.length >= 11);
+}
+function hataBul(x) {
+  const v = x.value.trim();
+  if (x.id === 'isletme') return !v ? 'İşletmenizin adını yazın' : v.length < 2 || !/[\p{L}\d]/u.test(v) ? 'En az 2 karakter yazın' : '';
+  if (x.id === 'telefon') return !v ? 'Telefon numaranızı yazın' : telTamam(v) ? '' : 'Numara eksik görünüyor, örnek: 0532 000 00 00';
+  if (x.id === 'stand-tel') return !v || telTamam(v) ? '' : 'Numara eksik görünüyor, örnek: 0532 000 00 00';
+  if (x.id === 'adet') return x.checkValidity() ? '' : '1 ile 500 arasında bir sayı yazın';
+  if (x.id === 'email') return x.checkValidity() ? '' : 'E-posta adresini kontrol edin';
+  return '';
+}
+function uyar(x, yazi) {
+  const kutu = x.closest('.alan,.grup'); let u = $('.uyari', kutu);
+  if (!u) { u = document.createElement('p'); u.className = 'uyari'; u.id = x.id + '-uyari'; kutu.append(u); x.setAttribute('aria-describedby', u.id); }
+  u.textContent = yazi; x.classList.toggle('hata', !!yazi); x.setAttribute('aria-invalid', !!yazi);
+}
+const KONTROL = ['isletme', 'telefon', 'adet', 'email', 'stand-tel'];
+document.addEventListener('input', e => {
+  const x = e.target;
+  if (TELLER.includes(x.id)) {
+    const sonda = x.selectionStart === x.value.length, yeni = sonda ? telDuzen(x.value) : x.value.replace(/[^\d ]/g, '');
+    if (yeni !== x.value) { const k = x.selectionStart - (x.value.length - yeni.length); x.value = yeni; if (!sonda) x.setSelectionRange(k, k); }
+  }
+  if (KONTROL.includes(x.id) && x.classList.contains('hata')) uyar(x, hataBul(x));
+}, true);
+document.addEventListener('focusout', e => {
+  const x = e.target; if (!KONTROL.includes(x.id)) return;
+  if (TELLER.includes(x.id)) x.value = telDuzen(x.value);
+  if (x.value) uyar(x, hataBul(x));
+});
+const adSayi = () => { const n = $('#ad').value.length; $('#ad-sayi').textContent = n > 24 ? `${n}/40 karakter, kısa isim standda daha büyük görünür` : ''; };
 
 /* ---------- Dokunma hissi: basılan yerden NFC halkaları yayılır, telefon hafifçe titrer ---------- */
 const titre = n => { try { navigator.vibrate?.(n); } catch {} };
@@ -112,7 +156,7 @@ $$('.gel').forEach(e => gozcu.observe(e));
 /* ---------- Hikâye: kaydırma konumuna göre ---------- */
 const hikaye = $('#hikaye'), kap = $('.yapiskan'), masa = $('.masa'), tel = $('.masa .tel');
 const parca = { yazi: $$('.anlat article'), stand: $$('.standlar figure'), sayfa: $$('.masa .sayfa'), cizgi: $$('.ilerleme i') };
-const ZEMIN = [['#17402a', '#fbf3df'], ['#e2a92c', '#2b1b05'], ['#f3c0bd', '#5a1630'], ['#07595c', '#fbeac2']];
+const ZEMIN = [['#16382a', '#f8f2e7'], ['#e6d8c1', '#33251d'], ['#5a2036', '#f7e3dc'], ['#0e4147', '#f3e8d2']];
 let bolum = -1, acikti = false;
 function hikayeCiz() {
   const r = hikaye.getBoundingClientRect(), yol = r.height - innerHeight;
@@ -307,13 +351,62 @@ const yaziAlani = e => e.target.matches?.('input:not([type=radio]):not([type=ran
 addEventListener('focusin', e => document.body.classList.toggle('yaziyor', !!yaziAlani(e)));
 addEventListener('focusout', () => document.body.classList.remove('yaziyor'));
 
+/* ---------- En altta gerilen bölüm: parmak zorladıkça direnerek uzar, yeterince çekilirse açılır ---------- */
+const cek = $('#cek'), cekYazi = $('#cek-yazi');
+let cekBoy = 0, cekAcik = false, cekKare = 0, cekBas = null, cekTeker = 0, cekSaat = 0, cekEsik = false;
+const cekTam = () => Math.min(innerHeight * .52, 430), dipte = () => scrollY + innerHeight >= document.documentElement.scrollHeight - 3;
+function cekCiz(boy, dibeIn) {
+  cekBoy = Math.max(0, boy); cek.style.setProperty('--c', cekBoy.toFixed(1) + 'px'); cek.style.setProperty('--g', sinir(cekBoy / 170).toFixed(3));
+  if (dibeIn) scrollTo({ top: document.documentElement.scrollHeight, behavior: 'instant' });
+}
+function cekYay(hedef) { // yay gibi oturur
+  cancelAnimationFrame(cekKare); let hiz = 0;
+  const adim = () => {
+    hiz = (hiz + (hedef - cekBoy) * .09) * .74; const y = cekBoy + hiz;
+    if (Math.abs(hiz) < .3 && Math.abs(hedef - y) < .5) return cekCiz(hedef, hedef > 0);
+    cekCiz(y, true); cekKare = requestAnimationFrame(adim);
+  };
+  adim();
+}
+function cekGer(yol) { // yol uzadıkça direnç artar
+  cancelAnimationFrame(cekKare);
+  cekCiz(230 * (1 - 1 / (yol / 330 + 1)), true);
+  const gecti = yol > 260;
+  if (gecti !== cekEsik) { cekEsik = gecti; titre(gecti ? 18 : 8); cekYazi.textContent = gecti ? 'Bırakın, açılsın' : 'Çekmeye devam edin'; }
+}
+function cekBirak() {
+  if (cekEsik) { cekAcik = true; cek.classList.add('acildi'); cekYazi.textContent = 'Dokundunuz, açıldı.'; titre([20, 60, 30]); cekYay(cekTam()); }
+  else cekYay(0);
+  cekEsik = false;
+}
+function cekKapat() { cekAcik = false; cek.classList.remove('acildi'); cekYazi.textContent = 'Çekmeye devam edin'; cancelAnimationFrame(cekKare); cekCiz(0); }
+if (!az) {
+  const son = $('footer');
+  addEventListener('touchstart', e => { cekBas = null; if (!cekAcik && e.touches.length === 1 && dipte()) cekBas = e.touches[0].clientY; }, { passive: true });
+  addEventListener('touchmove', e => {
+    if (cekAcik || e.touches.length > 1) return;
+    const y = e.touches[0].clientY;
+    if (cekBas === null) { if (dipte()) cekBas = y; return; }
+    const yol = cekBas - y;
+    if (yol <= 0) { if (cekBoy) cekCiz(0); cekBas = null; return; }
+    if (e.cancelable) e.preventDefault();
+    cekGer(yol);
+  }, { passive: false });
+  const bitti = () => { if (!cekAcik && cekBas !== null && cekBoy) cekBirak(); cekBas = null; };
+  addEventListener('touchend', bitti); addEventListener('touchcancel', bitti);
+  son.addEventListener('wheel', e => { // fare tekeri ve dokunmatik yüzey
+    if (cekAcik || e.deltaY <= 0 || !dipte()) return;
+    cekTeker = Math.min(cekTeker + Math.min(e.deltaY, 60) * .5, 420); cekGer(cekTeker);
+    clearTimeout(cekSaat); cekSaat = setTimeout(() => { cekTeker = 0; cekBirak(); }, 170);
+  }, { passive: true });
+  new IntersectionObserver(([g]) => { if (!g.isIntersecting && cekAcik) cekKapat(); }).observe(cek); // ekrandan çıkınca kapanır
+}
+
 /* ---------- Form ---------- */
 const form = $('#form'), durum = $('#durum'), gonder = $('#gonder');
-form.addEventListener('input', e => e.target.classList.remove('hata'));
 form.addEventListener('submit', async e => {
   e.preventDefault();
-  const bozuk = $$('input,textarea', form).filter(x => !x.checkValidity());
-  bozuk.forEach(x => x.classList.add('hata'));
+  const bozuk = KONTROL.map(k => $('#' + k)).filter(x => { const y = hataBul(x); uyar(x, y); return y; });
   if (bozuk.length) { durum.textContent = 'Kırmızı çerçeveli alanları kontrol eder misiniz?'; bozuk[0].focus(); return; }
   if (!AYAR.formspree) { durum.textContent = 'Form henüz bağlanmadı, bilgileriniz gönderilmedi.'; return; }
   gonder.disabled = true; gonder.textContent = 'Gönderiliyor';
@@ -333,7 +426,7 @@ form.addEventListener('submit', async e => {
 
 // sayfa yenilenince tarayıcının sakladığı eski yazılar kalmasın
 const temizle = () => { $$('#ad,#stand-tel,#aciklama').forEach(x => { x.value = ''; }); form.reset(); d.ad = d.tel = ''; sablonlariCiz(); };
-temizle(); addEventListener('pageshow', e => { if (!e.persisted) temizle(); });
+temizle(); addEventListener('pageshow', e => { document.body.classList.remove('yaziyor'); if (!e.persisted) temizle(); });
 document.fonts?.ready.then(tasarimCiz); addEventListener('resize', () => $$('#tasarimlar .stand,#kucuk').forEach(sigdir));
 
 /* ---------- İletişim bilgileri (js/ayarlar.js) ---------- */
