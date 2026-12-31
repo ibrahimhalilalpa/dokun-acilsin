@@ -353,3 +353,4 @@ footer nav{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 34px;margi
 #jov-ac{inset:0;height:auto;padding-bottom:34px;color:#fbf1de;background:linear-gradient(#1c205000 54%,#1c2050f0 80%,#1c2050)}
 .parmak{position:relative;width:30px;height:30px;border-radius:50%;background:var(--nar);box-shadow:0 0 0 7px #c9402c33;animation:kayma 1.9s cubic-bezier(.4,0,.2,1) infinite}.parmak::after{content:"";position:absolute;left:50%;top:50%;width:14px;height:62px;border-radius:0 0 9px 9px;background:linear-gradient(#c9402c80,#c9402c00);transform:translateX(-50%);z-index:-1}
 @keyframes kayma{0%{opacity:0;transform:translateY(8px) scale(1.25)}18%{opacity:1;transform:translateY(8px) scale(1)}70%{opacity:1;transform:translateY(-58px)}88%,100%{opacity:0;transform:translateY(-66px)}}
+#cek-yazi{opacity:0;transform:translateY(-4px);transition:opacity .2s,transform .25s}.hazir #cek-yazi{opacity:1;transform:none}

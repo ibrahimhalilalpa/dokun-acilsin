@@ -355,18 +355,18 @@ addEventListener('focusout', () => document.body.classList.remove('yaziyor'));
 
 /* ---------- En altta gerilen bölüm: parmak zorladıkça direnerek uzar, yeterince çekilirse açılır ---------- */
 const cek = $('#cek'), ayakAlt = $('footer');
-let cekBoy = 0, cekAcik = false, cekKare = 0, cekBas = null, cekTeker = 0, cekSaat = 0, cekEsik = false;
+let cekBoy = 0, cekAcik = false, cekKare = 0, cekBas = null, cekTeker = 0, cekSaat = 0, cekEsik = false, cekOturdu = false;
 const cekTam = () => $('.cek-ic').offsetHeight, dipte = () => scrollY + innerHeight >= document.documentElement.scrollHeight - 3;
 function cekCiz(boy, dibeIn) {
   cekBoy = Math.max(0, boy); ayakAlt.style.setProperty('--c', cekBoy.toFixed(1) + 'px'); ayakAlt.style.setProperty('--g', sinir(cekBoy / 170).toFixed(3));
   if (dibeIn) scrollTo({ top: document.documentElement.scrollHeight, behavior: 'instant' });
 }
-function cekYay(hedef) { // yay gibi oturur
+function cekYay(hedef, kapaniyor) { // yay gibi oturur
   cancelAnimationFrame(cekKare); let hiz = 0;
   const adim = () => {
     hiz = (hiz + (hedef - cekBoy) * .09) * .74; const y = cekBoy + hiz;
-    if (Math.abs(hiz) < .3 && Math.abs(hedef - y) < .5) return cekCiz(hedef, hedef > 0);
-    cekCiz(y, true); cekKare = requestAnimationFrame(adim);
+    if (Math.abs(hiz) < .3 && Math.abs(hedef - y) < .5) { cekOturdu = cekAcik; return cekCiz(hedef, hedef > 0); }
+    cekCiz(y, hedef > 0 || !kapaniyor); cekKare = requestAnimationFrame(adim);
   };
   adim();
 }
@@ -374,21 +374,22 @@ function cekGer(yol) { // yol uzadıkça direnç artar
   cancelAnimationFrame(cekKare);
   cekCiz(230 * (1 - 1 / (yol / 330 + 1)), true);
   const gecti = yol > 260;
-  if (gecti !== cekEsik) { cekEsik = gecti; titre(gecti ? 18 : 8); ayakAlt.classList.toggle('hazir', gecti); $('#cek-yazi').textContent = gecti ? 'Bırakın, açılsın' : 'Devamı var'; }
+  if (gecti !== cekEsik) { cekEsik = gecti; titre(gecti ? 18 : 8); ayakAlt.classList.toggle('hazir', gecti); }
 }
 function cekAc() { cekAcik = true; ayakAlt.classList.add('acildi'); titre([20, 60, 30]); cekYay(cekTam()); }
 function cekBirak() {
   if (cekEsik) cekAc();
   else cekYay(0);
-  cekEsik = false; ayakAlt.classList.remove('hazir'); $('#cek-yazi').textContent = 'Devamı var';
+  cekEsik = false; ayakAlt.classList.remove('hazir');
 }
-function cekKapat() { cekAcik = false; ayakAlt.classList.remove('acildi'); cancelAnimationFrame(cekKare); cekCiz(0); }
+function cekKapat(yumusak) { cekAcik = cekOturdu = false; ayakAlt.classList.remove('acildi'); cancelAnimationFrame(cekKare); yumusak ? cekYay(0, true) : cekCiz(0); }
 if (az) ayakAlt.classList.add('sabit'); // hareket istemeyenlere hep açık durur
 else {
   const son = ayakAlt;
   cek.addEventListener('focusin', () => { if (!cekAcik) cekAc(); }); // klavyeyle gezenlere açılır
   const dipBak = () => ayakAlt.classList.toggle('dipte', scrollY + innerHeight >= document.documentElement.scrollHeight - 24); // en alttayken işaret görünür
-  addEventListener('scroll', dipBak, { passive: true }); addEventListener('resize', dipBak);
+  addEventListener('scroll', dipBak, { passive: true });
+  addEventListener('scroll', () => { if (cekOturdu && scrollY + innerHeight < document.documentElement.scrollHeight - 16) cekKapat(true); }, { passive: true }); // biraz yukarı kaydırınca hemen kapanır addEventListener('resize', dipBak);
   $('.tutamac').addEventListener('click', () => { if (!cekAcik) cekAc(); });
   addEventListener('resize', () => { if (cekAcik) cekCiz(cekTam()); });
   addEventListener('touchstart', e => { cekBas = null; if (!cekAcik && e.touches.length === 1 && dipte()) cekBas = e.touches[0].clientY; }, { passive: true });
