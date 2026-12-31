@@ -351,7 +351,7 @@ addEventListener('scroll', sekmeCiz, { passive: true }); sekmeCiz();
 // klavye açıkken çubuk çekilir
 const yaziAlani = e => e.target.matches?.('input:not([type=radio]):not([type=range]),textarea');
 // Alt çubuk yalnız klavye gerçekten açıkken gizlenir. Klavye geri tuşuyla kapanınca alan seçili kalsa da geri gelir.
-const gorus = window.visualViewport, cubuk = $('#sekmeler');
+const gorus = window.visualViewport;
 let enBoy = 0, enEn = 0;
 function cubukBak() {
   if (!gorus) return;
@@ -360,14 +360,9 @@ function cubukBak() {
   if (!buyutulmus) enBoy = Math.max(enBoy, gorus.height);
   const klavye = !buyutulmus && enBoy - gorus.height > 150;
   document.body.classList.toggle('yaziyor', klavye && !!yaziAlani({ target: document.activeElement }));
-  // bazı tarayıcılarda çubuk görünen alanın altında kalıyor: aradaki fark kadar yukarı alınır
-  const alt = cubuk.offsetTop + cubuk.offsetHeight + kayik, fark = alt - gorus.offsetTop - gorus.height;
-  kayik = !buyutulmus && !klavye && fark > 1 && fark < 150 ? Math.round(fark) : 0;
-  cubuk.style.bottom = kayik ? kayik + 'px' : '';
 }
-let kayik = 0;
-if (gorus) { gorus.addEventListener('resize', cubukBak); gorus.addEventListener('scroll', cubukBak); }
-['focusin', 'focusout', 'scroll', 'resize', 'pageshow', 'orientationchange'].forEach(o => addEventListener(o, () => requestAnimationFrame(cubukBak), { passive: true }));
+gorus?.addEventListener('resize', cubukBak);
+['focusin', 'focusout', 'resize', 'pageshow', 'orientationchange'].forEach(o => addEventListener(o, () => requestAnimationFrame(cubukBak), { passive: true }));
 document.addEventListener('visibilitychange', cubukBak);
 // video tam ekrandan çıkınca ölçü baştan alınır
 ['fullscreenchange', 'webkitfullscreenchange', 'webkitendfullscreen'].forEach(o => document.addEventListener(o, () => { enBoy = 0; setTimeout(cubukBak, 60); setTimeout(cubukBak, 500); }, true));

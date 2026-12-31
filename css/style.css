@@ -365,3 +365,5 @@ footer nav a:hover i{background:#fbf3df26;border-color:#fbf3df80}footer nav a:ac
 .dip b{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:var(--krem);overflow:hidden;transition:transform .2s,background .2s}.dip b svg{width:21px;stroke:var(--koyu);stroke-width:2.200;animation:yuksel 3.2s infinite}
 @keyframes yuksel{0%,62%{transform:none;opacity:1}74%{transform:translateY(-26px);opacity:0}75%{transform:translateY(26px);opacity:0}90%,100%{transform:none;opacity:1}}
 .dip a:hover b{transform:scale(1.08)}.dip a:active b{transform:scale(.9);background:var(--nar)}.dip a:active b svg{stroke:var(--krem)}
+/* tarayıcı çubuğu gizlenirken alt menünün altında boşluk görünmesin */
+@media(max-width:900px){#sekmeler::after{content:"";position:absolute;inset:100% 0 auto;height:140px;background:#fffffffa;pointer-events:none}}
