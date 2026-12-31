@@ -262,6 +262,8 @@ $('#kategoriler').addEventListener('click', e => { const b = e.target.closest('b
 $('#ara').addEventListener('input', () => { if (kat !== 'Hepsi') { kat = 'Hepsi'; menuCiz(); } else urunCiz(); }); // arama bütün kategorilerde
 $('#dil').onclick = () => { dil = dil === 'tr' ? 'en' : 'tr'; $('#dil').textContent = dil === 'tr' ? 'EN' : 'TR'; $('#ara').placeholder = YAZI[dil].ara; menuCiz(); };
 menuCiz();
+// kullanıcı menüde gezmeye başlayınca "Kaydırın" etiketi kaybolur
+['scroll', 'pointerdown', 'input'].forEach(o => $('#demo').addEventListener(o, e => { if (o !== 'scroll' || (e.target.id === 'urunler' && e.target.scrollTop > 8)) $('#demo').classList.add('gezdi'); }, { capture: true, passive: true }));
 $('#fiyatlar').innerHTML = ['menemen', 'serpme', 'kahve'].map(r => MENU.find(u => u.r === r)).map(u => `<div class="fsatir"><span>${u.tr[0]}</span><button type="button" data-u="${u.r}" data-y="-5" aria-label="${u.tr[0]} fiyatını düşür">−</button><output>${tl(u.f)}</output><button type="button" data-u="${u.r}" data-y="5" aria-label="${u.tr[0]} fiyatını artır">+</button></div>`).join('');
 $('#fiyatlar').addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
