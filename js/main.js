@@ -372,19 +372,21 @@ function cekGer(yol) { // yol uzadıkça direnç artar
   cancelAnimationFrame(cekKare);
   cekCiz(230 * (1 - 1 / (yol / 330 + 1)), true);
   const gecti = yol > 260;
-  if (gecti !== cekEsik) { cekEsik = gecti; titre(gecti ? 18 : 8); ayakAlt.classList.toggle('hazir', gecti); }
+  if (gecti !== cekEsik) { cekEsik = gecti; titre(gecti ? 18 : 8); ayakAlt.classList.toggle('hazir', gecti); $('#cek-yazi').textContent = gecti ? 'Bırakın, açılsın' : 'Devamı var'; }
 }
 function cekAc() { cekAcik = true; ayakAlt.classList.add('acildi'); titre([20, 60, 30]); cekYay(cekTam()); }
 function cekBirak() {
   if (cekEsik) cekAc();
   else cekYay(0);
-  cekEsik = false; ayakAlt.classList.remove('hazir');
+  cekEsik = false; ayakAlt.classList.remove('hazir'); $('#cek-yazi').textContent = 'Devamı var';
 }
 function cekKapat() { cekAcik = false; ayakAlt.classList.remove('acildi'); cancelAnimationFrame(cekKare); cekCiz(0); }
 if (az) ayakAlt.classList.add('sabit'); // hareket istemeyenlere hep açık durur
 else {
   const son = ayakAlt;
   cek.addEventListener('focusin', () => { if (!cekAcik) cekAc(); }); // klavyeyle gezenlere açılır
+  const dipBak = () => ayakAlt.classList.toggle('dipte', scrollY + innerHeight >= document.documentElement.scrollHeight - 24); // en alttayken işaret görünür
+  addEventListener('scroll', dipBak, { passive: true }); addEventListener('resize', dipBak);
   $('.tutamac').addEventListener('click', () => { if (!cekAcik) cekAc(); });
   addEventListener('resize', () => { if (cekAcik) cekCiz(cekTam()); });
   addEventListener('touchstart', e => { cekBas = null; if (!cekAcik && e.touches.length === 1 && dipte()) cekBas = e.touches[0].clientY; }, { passive: true });
