@@ -201,7 +201,7 @@ const filmGozcu = new IntersectionObserver(([x]) => { if (x.isIntersecting && !a
 filmGozcu.observe(film);
 const sesDugme = $('#ses'); // tarayıcılar kendiliğinden başlayan videoyu sessiz ister, sesi izleyen açar
 sesDugme.onclick = () => { film.muted = !film.muted; if (!film.muted) { film.currentTime = 0; film.play().catch(() => {}); } };
-film.addEventListener('volumechange', () => { const k = film.muted || !film.volume; sesDugme.textContent = k ? 'Sesi aç' : 'Sesi kapat'; sesDugme.setAttribute('aria-pressed', !k); });
+film.addEventListener('volumechange', () => { const k = film.muted || !film.volume; sesDugme.setAttribute('aria-label', k ? 'Sesi aç' : 'Sesi kapat'); sesDugme.setAttribute('aria-pressed', !k); });
 
 /* ---------- Çalışan örnek menü ---------- */
 // r: img klasöründeki fotoğraf adı, k: kategori, f: fiyat, tr/en: ad, açıklama, içindekiler, alerjen, porsiyon
@@ -352,11 +352,11 @@ addEventListener('focusin', e => document.body.classList.toggle('yaziyor', !!yaz
 addEventListener('focusout', () => document.body.classList.remove('yaziyor'));
 
 /* ---------- En altta gerilen bölüm: parmak zorladıkça direnerek uzar, yeterince çekilirse açılır ---------- */
-const cek = $('#cek'), cekYazi = $('#cek-yazi');
+const cek = $('#cek'), ayakAlt = $('footer');
 let cekBoy = 0, cekAcik = false, cekKare = 0, cekBas = null, cekTeker = 0, cekSaat = 0, cekEsik = false;
-const cekTam = () => Math.min(innerHeight * .52, 430), dipte = () => scrollY + innerHeight >= document.documentElement.scrollHeight - 3;
+const cekTam = () => $('.cek-ic').offsetHeight, dipte = () => scrollY + innerHeight >= document.documentElement.scrollHeight - 3;
 function cekCiz(boy, dibeIn) {
-  cekBoy = Math.max(0, boy); cek.style.setProperty('--c', cekBoy.toFixed(1) + 'px'); cek.style.setProperty('--g', sinir(cekBoy / 170).toFixed(3));
+  cekBoy = Math.max(0, boy); ayakAlt.style.setProperty('--c', cekBoy.toFixed(1) + 'px'); ayakAlt.style.setProperty('--g', sinir(cekBoy / 170).toFixed(3));
   if (dibeIn) scrollTo({ top: document.documentElement.scrollHeight, behavior: 'instant' });
 }
 function cekYay(hedef) { // yay gibi oturur
@@ -372,16 +372,21 @@ function cekGer(yol) { // yol uzadıkça direnç artar
   cancelAnimationFrame(cekKare);
   cekCiz(230 * (1 - 1 / (yol / 330 + 1)), true);
   const gecti = yol > 260;
-  if (gecti !== cekEsik) { cekEsik = gecti; titre(gecti ? 18 : 8); cekYazi.textContent = gecti ? 'Bırakın, açılsın' : 'Çekmeye devam edin'; }
+  if (gecti !== cekEsik) { cekEsik = gecti; titre(gecti ? 18 : 8); ayakAlt.classList.toggle('hazir', gecti); }
 }
+function cekAc() { cekAcik = true; ayakAlt.classList.add('acildi'); titre([20, 60, 30]); cekYay(cekTam()); }
 function cekBirak() {
-  if (cekEsik) { cekAcik = true; cek.classList.add('acildi'); cekYazi.textContent = 'Dokundunuz, açıldı.'; titre([20, 60, 30]); cekYay(cekTam()); }
+  if (cekEsik) cekAc();
   else cekYay(0);
-  cekEsik = false;
+  cekEsik = false; ayakAlt.classList.remove('hazir');
 }
-function cekKapat() { cekAcik = false; cek.classList.remove('acildi'); cekYazi.textContent = 'Çekmeye devam edin'; cancelAnimationFrame(cekKare); cekCiz(0); }
-if (!az) {
-  const son = $('footer');
+function cekKapat() { cekAcik = false; ayakAlt.classList.remove('acildi'); cancelAnimationFrame(cekKare); cekCiz(0); }
+if (az) ayakAlt.classList.add('sabit'); // hareket istemeyenlere hep açık durur
+else {
+  const son = ayakAlt;
+  cek.addEventListener('focusin', () => { if (!cekAcik) cekAc(); }); // klavyeyle gezenlere açılır
+  $('.tutamac').addEventListener('click', () => { if (!cekAcik) cekAc(); });
+  addEventListener('resize', () => { if (cekAcik) cekCiz(cekTam()); });
   addEventListener('touchstart', e => { cekBas = null; if (!cekAcik && e.touches.length === 1 && dipte()) cekBas = e.touches[0].clientY; }, { passive: true });
   addEventListener('touchmove', e => {
     if (cekAcik || e.touches.length > 1) return;
@@ -399,7 +404,7 @@ if (!az) {
     cekTeker = Math.min(cekTeker + Math.min(e.deltaY, 60) * .5, 420); cekGer(cekTeker);
     clearTimeout(cekSaat); cekSaat = setTimeout(() => { cekTeker = 0; cekBirak(); }, 170);
   }, { passive: true });
-  new IntersectionObserver(([g]) => { if (!g.isIntersecting && cekAcik) cekKapat(); }).observe(cek); // ekrandan çıkınca kapanır
+  new IntersectionObserver(([g]) => { if (!g.isIntersecting && cekAcik) cekKapat(); }).observe(ayakAlt); // ekrandan çıkınca kapanır
 }
 
 /* ---------- Form ---------- */

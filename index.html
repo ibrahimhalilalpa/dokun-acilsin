@@ -17,13 +17,13 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Kafe masasında NFC ve QR kodlu stand, yanında menüsü açılmış telefon">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#f8f2e7">
+<meta name="theme-color" content="#0f261c">
 <meta name="apple-mobile-web-app-title" content="Dokun Açılsın">
 <link rel="manifest" href="uygulama.webmanifest">
 <link rel="icon" href="img/ikon.png"><link rel="apple-touch-icon" href="img/ikon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400..800&family=Gloock&family=Playfair+Display:ital,wght@1,700&display=swap">
-<link rel="stylesheet" href="css/style.css?v=20261231d">
+<link rel="stylesheet" href="css/style.css?v=20261231f">
 <script>document.documentElement.classList.add('js','acilis','bekle')</script>
 </head>
 <body>
@@ -154,8 +154,7 @@
 <!-- 3. FİLM -->
 <section id="film">
   <div class="baslik gel"><h2>On beş saniyede görün</h2></div>
-  <div class="perde"><video id="tanitim" src="video/tanitim.mp4" poster="video/afis.jpg" muted loop playsinline controls preload="metadata" aria-label="Telefonun standa dokunup menüyü ve Instagram sayfasını açtığı kısa film"></video></div>
-  <button type="button" id="ses" aria-pressed="false">Sesi aç</button>
+  <div class="perde"><video id="tanitim" src="video/tanitim.mp4" poster="video/afis.jpg" muted loop playsinline controls preload="metadata" aria-label="Telefonun standa dokunup menüyü ve Instagram sayfasını açtığı kısa film"></video><button type="button" id="ses" aria-pressed="false" aria-label="Sesi aç"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="dolu" d="M4 9.500h3.500L12 5.500v13l-4.500-4H4z"/><path class="acik" d="M15 9.200a4 4 0 0 1 0 5.600M17.600 6.600a7.600 7.600 0 0 1 0 10.800"/><path class="kapali" d="M15.500 9.500l5 5M20.500 9.500l-5 5"/></svg></button></div>
 </section>
 
 <!-- 4. CANLI DEMO -->
@@ -178,6 +177,7 @@
         <label class="ara"><span class="gizli">Menüde ara</span><input id="ara" type="search" placeholder="Menüde ara" autocomplete="off"></label>
         <div class="kategoriler" id="kategoriler" role="group" aria-label="Kategoriler"></div>
         <div class="urunler" id="urunler" aria-live="polite"></div>
+        <i class="evcubugu" aria-hidden="true"></i>
         <div id="urun-detay" role="dialog" hidden></div>
       </div>
     </div>
@@ -277,13 +277,15 @@
 </main>
 
 <footer>
-  <a class="imza" href="#giris"><svg class="amblem" viewBox="0 0 40 40" aria-hidden="true"><path d="M7 5h9a15 15 0 0 1 0 30H7z"/><path class="nfc" d="M13.08 15.25A6.6 6.6 0 0 1 13.08 24.75"/><path class="nfc" d="M17.25 10.94A12.6 12.6 0 0 1 17.25 29.06"/></svg><span>Dokun Açılsın</span></a>
-  <p>Masanız ve kasanız için NFC ve QR kodlu standlar</p>
-  <nav aria-label="Alt menü"><a href="#film">Tanıtım filmi</a><a href="#yerinde">Yerinde görün</a><a href="#referans">Referansımız</a></nav>
-  <div id="iletisim"></div>
-  <div class="dip"><span>© 2026 Dokun Açılsın</span><a href="#giris">Başa dön</a></div>
-  <!-- En altta çekmeye devam edilince gerilerek açılan bölüm -->
-  <div id="cek" aria-hidden="true"><div class="cekic"><i></i><i></i><i></i><svg viewBox="0 0 40 40"><path d="M7 5h9a15 15 0 0 1 0 30H7z"/><path class="nfc" d="M13.08 15.25A6.6 6.6 0 0 1 13.08 24.75"/><path class="nfc" d="M17.25 10.94A12.6 12.6 0 0 1 17.25 29.06"/></svg></div><p id="cek-yazi">Çekmeye devam edin</p></div>
+  <a class="imza" href="#giris"><span class="cekic"><i></i><i></i><i></i><svg class="amblem" viewBox="0 0 40 40" aria-hidden="true"><path d="M7 5h9a15 15 0 0 1 0 30H7z"/><path class="nfc" d="M13.08 15.25A6.6 6.6 0 0 1 13.08 24.75"/><path class="nfc" d="M17.25 10.94A12.6 12.6 0 0 1 17.25 29.06"/></svg></span><span>Dokun Açılsın</span></a>
+  <b class="tutamac" aria-hidden="true"></b>
+  <!-- En altta çekip bırakınca gerilerek açılan bölüm -->
+  <div id="cek"><div class="cek-ic">
+    <p>Masanız ve kasanız için NFC ve QR kodlu standlar</p>
+    <nav aria-label="Alt menü"><a href="#film">Tanıtım filmi</a><a href="#yerinde">Yerinde görün</a><a href="#referans">Referansımız</a></nav>
+    <div id="iletisim"></div>
+    <div class="dip"><span>© 2026 Dokun Açılsın</span><a href="#giris">Başa dön</a></div>
+  </div></div>
 </footer>
 <nav id="sekmeler" aria-label="Uygulama menüsü">
   <a href="#giris" class="on"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v8a1.5 1.5 0 0 1-1.500 1.500H15v-6H9v6H5.500A1.500 1.500 0 0 1 4 19z"/></svg>Ana sayfa</a>
@@ -295,8 +297,8 @@
 <div id="bildirim" role="status"></div>
 <a id="wa" class="btn" hidden target="_blank" rel="noopener">WhatsApp'tan yazın</a>
 
-<script src="js/ayarlar.js?v=20261231d"></script>
-<script src="js/sablonlar.js?v=20261231d"></script>
-<script src="js/main.js?v=20261231d"></script>
+<script src="js/ayarlar.js?v=20261231f"></script>
+<script src="js/sablonlar.js?v=20261231f"></script>
+<script src="js/main.js?v=20261231f"></script>
 </body>
 </html>
