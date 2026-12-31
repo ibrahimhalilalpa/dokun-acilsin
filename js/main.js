@@ -196,6 +196,28 @@ function ciz() {
 const iste = () => { if (!bekle) { bekle = true; requestAnimationFrame(ciz); } };
 addEventListener('scroll', iste, { passive: true }); addEventListener('resize', iste); ciz();
 
+/* ---------- Hikâye kendi kendine de ilerler: kaydırmayı bırakınca yazının uzunluğuna göre 5-7 saniyede bir geçer ---------- */
+if (!az) {
+  const SURE = parca.yazi.map(e => sinir(e.textContent.trim().split(/\s+/).length * .3, 5, 7) * 1000);
+  const BEKLE = 900; // elle kaydırma bittikten sonra beklenen süre
+  let gorunur = false, kare = 0, onceki = 0, yer = 0, parmak = false, sonEl = 0;
+  const el = () => { sonEl = performance.now(); };
+  const yuru = an => {
+    kare = gorunur ? requestAnimationFrame(yuru) : 0;
+    const gecen = Math.min(an - onceki, 50); onceki = an;
+    if (parmak || an - sonEl < BEKLE) { yer = scrollY; return; }
+    const r = hikaye.getBoundingClientRect(), yol = r.height - innerHeight, p = -r.top / yol * 4;
+    if (r.top > innerHeight * .12 || p >= 3.99) { yer = scrollY; return; } // bölüme gelmeden başlamaz, son adımda durur
+    yer = Math.min(yer + yol / 4 / SURE[sinir(Math.floor(p), 0, 3)] * gecen, scrollY + r.top + yol * .998);
+    scrollTo({ top: yer, behavior: 'instant' });
+  };
+  addEventListener('scroll', () => { if (Math.abs(scrollY - yer) > 3) { yer = scrollY; el(); } }, { passive: true });
+  addEventListener('touchstart', () => { parmak = true; }, { passive: true });
+  ['touchend', 'touchcancel'].forEach(o => addEventListener(o, e => { parmak = e.touches.length > 0; el(); }, { passive: true }));
+  ['wheel', 'keydown', 'pointerdown'].forEach(o => addEventListener(o, el, { passive: true }));
+  new IntersectionObserver(([x]) => { gorunur = x.isIntersecting; if (gorunur && !kare) { onceki = performance.now(); yer = scrollY; kare = requestAnimationFrame(yuru); } }).observe(hikaye);
+}
+
 const film = $('#tanitim');
 const filmGozcu = new IntersectionObserver(([x]) => { if (x.isIntersecting && !az) film.play().catch(() => {}); else film.pause(); }, { threshold: .35 });
 filmGozcu.observe(film);
